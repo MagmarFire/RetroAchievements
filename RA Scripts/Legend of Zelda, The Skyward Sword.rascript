@@ -29,7 +29,7 @@ function Rshift(left, right)
 // $955E56: Sword [8-bit]
 //          
 //          0x01 = Practice Sword
-function equippedSword() => byte(0x955E56)
+function practiceSword() => bit0(0x955E56)
 
 function topAdventurePouchItemSlotAddr() => 0x00955c24
 class PouchItem
@@ -70,13 +70,14 @@ function stamina() => dword_be(0xB7A9C4)
 function areaIdAddr() => 0x005b51e0
 function areaId() => dword_be(areaIdAddr())
 function topAreaByte() => byte(areaIdAddr())
+function layerId() => byte(0x005b5203)
 
 function lightingState() => byte(0x00593941)
 
 function dialogueIdAddr() => 0x005a88f4
 
 areas = {
-0x46303031: { "name": "Knight Academy", "internalName": "", },0x46303039: { "name": "Sparring Hall", "internalName": "", },0x46303030: { "name": "Skyloft", "internalName": "", },0x44303030: { "name": "Waterfall", "internalName": "", },0x46303230: { "name": "The Sky", "internalName": "", },0x46303038: { "name": "Chamber of the Sword", "internalName": "", },0x46303231: { "name": "Sealed Grounds", "internalName": "", },0x46343031: { "name": "Sealed Grounds", "internalName": "SealedGroundsCutscene", },0x46343032: { "name": "Sealed Temple", "internalName": "SealedTemplePresent", },0x46343030: { "name": "Sealed Grounds", "internalName": "BehindTheTemple", },0x46313030: { "name": "Faron Woods", "internalName": "FaronWoods", },0x46313031: { "name": "Deep Woods", "internalName": "", },0x44313030: { "name": "Skyview Temple", "internalName": "SkyviewTemple", },0x42313030: { "name": "Skyview Temple", "internalName": "STBossRoom", },0x00313031: { "name": "Somewhere in the sky...", "internalName": "SaveAndQuitTransition", },0x46303032: { "name": "Beedle's Airshop", "internalName": "", },0x46323030: { "name": "Eldin Volcano", "internalName": "", },0x46323130: { "name": "Eldin Volcano", "internalName": "EldinVolcanoInterior", },0x46323131: { "name": "Eldin Volcano", "internalName": "EldinThrillDigger", },0x44323030: { "name": "Earth Temple", "internalName": "ETMain", },0x00323030: { "name": "Somewhere in the sky...", "internalName": "GameOverTransition", },0x42323030: { "name": "Earth Temple", "internalName": "ETBossRoom", },0x42323130: { "name": "Earth Spring", "internalName": "", },0x46333030: { "name": "Lanayru Desert", "internalName": "", },0x46303034: { "name": "Bazaar", "internalName": "", },0x44333030: { "name": "Lanayru Mining Facility", "internalName": "LMFMain", },0x42333030: { "name": "Lanayru Mining Facility", "internalName": "LMFBossRoom", },0x333030: { "name": "Somewhere in the sky...", "internalName": "SaveAndQuitTransition2", },0x46303037: { "name": "Piper's House", "internalName": "", },0x46303138: { "name": "Peatrice's House", "internalName": "", },0x46303036: { "name": "Kukiel's House", "internalName": "", },0x46303134: { "name": "Bertie's House", "internalName": "", },0x46303135: { "name": "Gondo's House", "internalName": "", },0x46303133: { "name": "Sparrot's House", "internalName": "", },0x46303233: { "name": "Inside the Thunderhead", "internalName": "", },0x46303130: { "name": "Isle of Songs", "internalName": "", },0x53313030: { "name": "Farore's Silent Realm", "internalName": "FaroreSilentRealm", },0x46313032: { "name": "Lake Floria", "internalName": "", },0x44313031: { "name": "Ancient Cistern", "internalName": "ACMain", },0x42313031: { "name": "Ancient Cistern", "internalName": "ACBossRoom", },0x53333030: { "name": "Nayru's Silent Realm", "internalName": "NayruSilentRealm", },0x46333033: { "name": "Lanayru Caves", "internalName": "", },0x46333031: { "name": "Lanayru Sand Sea", "internalName": "", },0x44333031: { "name": "Sandship", "internalName": "SMain", },0x42333031: { "name": "Sandship", "internalName": "SBossRoom", },0x53323030: { "name": "Din's Silent Realm", "internalName": "DinSilentRealm", },0x46323031: { "name": "Volcano Summit", "internalName": "", },0x44323031: { "name": "Fire Sanctuary", "internalName": "", },0x42323031: { "name": "Fire Sanctuary", "internalName": "FSBossRoom", },0x46343037: { "name": "Sealed Temple", "internalName": "GoTCutscene", },0x46343034: { "name": "Temple of Hylia", "internalName": "", },0x46303131: { "name": "The Lumpy Pumpkin", "internalName": "", },0x46313033: { "name": "Faron Woods", "internalName": "FaronWoodsFlooded", },0x46323032: { "name": "Eldin Volcano", "internalName": "EldinVolcanoStealth", },0x46323231: { "name": "Volcano Summit", "internalName": "VolcanoSummitFarRight", },0x46333032: { "name": "Lanayru Gorge", "internalName": "", },0x53303030: { "name": "The Goddess's Silent Realm", "internalName": "HyliaSilentRealm", },0x44303033: { "name": "Sky Keep", "internalName": "", },0x46343036: { "name": "Sealed Grounds", "internalName": "SealedGroundsTriforceCutscene", },0x46343033: { "name": "Hylia's Realm", "internalName": "SealedGroundsPast", },0x42343030: { "name": "Demise's Battlefield", "internalName": "DemiseBF", },0x44656d6f: { "name": "Credits", "internalName": "Credits", },0x46303132: { "name": "Batreaux's House", "internalName": "", },0x46303035: { "name": "Orielle and Parrow's House", "internalName": "", },0x46303137: { "name": "Rupin's House", "internalName": "", },0x46303139: { "name": "Bamboo Island", "internalName": "", },
+0x46303031: { "name": "Knight Academy", "internalName": "", },0x46303039: { "name": "Sparring Hall", "internalName": "", },0x46303030: { "name": "Skyloft", "internalName": "", },0x44303030: { "name": "Waterfall", "internalName": "", },0x46303230: { "name": "The Sky", "internalName": "", },0x46303038: { "name": "Chamber of the Sword", "internalName": "", },0x46303231: { "name": "Sealed Grounds", "internalName": "", },0x46343031: { "name": "Sealed Grounds", "internalName": "SealedGroundsCutscene", },0x46343032: { "name": "Sealed Temple", "internalName": "SealedTemplePresent", },0x46343030: { "name": "Sealed Grounds", "internalName": "BehindTheTemple", },0x46313030: { "name": "Faron Woods", "internalName": "FaronWoods", },0x46313031: { "name": "Deep Woods", "internalName": "", },0x44313030: { "name": "Skyview Temple", "internalName": "SkyviewTemple", },0x42313030: { "name": "Skyview Temple", "internalName": "STBossRoom", },0x00313031: { "name": "Somewhere in the sky...", "internalName": "SaveAndQuitTransition", },0x46303032: { "name": "Beedle's Airshop", "internalName": "", },0x46323030: { "name": "Eldin Volcano", "internalName": "", },0x46323130: { "name": "Eldin Volcano", "internalName": "EldinVolcanoInterior", },0x46323131: { "name": "Eldin Volcano", "internalName": "EldinThrillDigger", },0x44323030: { "name": "Earth Temple", "internalName": "ETMain", },0x00323030: { "name": "Somewhere in the sky...", "internalName": "GameOverTransition", },0x42323030: { "name": "Earth Temple", "internalName": "ETBossRoom", },0x42323130: { "name": "Earth Spring", "internalName": "", },0x46333030: { "name": "Lanayru Desert", "internalName": "", },0x46303034: { "name": "Bazaar", "internalName": "", },0x44333030: { "name": "Lanayru Mining Facility", "internalName": "LMFMain", },0x42333030: { "name": "Lanayru Mining Facility", "internalName": "LMFBossRoom", },0x333030: { "name": "Somewhere in the sky...", "internalName": "SaveAndQuitTransition2", },0x46303037: { "name": "Piper's House", "internalName": "", },0x46303138: { "name": "Peatrice's House", "internalName": "", },0x46303036: { "name": "Kukiel's House", "internalName": "", },0x46303134: { "name": "Bertie's House", "internalName": "", },0x46303135: { "name": "Gondo's House", "internalName": "", },0x46303133: { "name": "Sparrot's House", "internalName": "", },0x46303233: { "name": "Inside the Thunderhead", "internalName": "", },0x46303130: { "name": "Isle of Songs", "internalName": "", },0x53313030: { "name": "Farore's Silent Realm", "internalName": "FaroreSilentRealm", },0x46313032: { "name": "Lake Floria", "internalName": "", },0x44313031: { "name": "Ancient Cistern", "internalName": "ACMain", },0x42313031: { "name": "Ancient Cistern", "internalName": "ACBossRoom", },0x53333030: { "name": "Nayru's Silent Realm", "internalName": "NayruSilentRealm", },0x46333033: { "name": "Lanayru Caves", "internalName": "", },0x46333031: { "name": "Lanayru Sand Sea", "internalName": "", },0x44333031: { "name": "Sandship", "internalName": "SMain", },0x42333031: { "name": "Sandship", "internalName": "SBossRoom", },0x53323030: { "name": "Din's Silent Realm", "internalName": "DinSilentRealm", },0x46323031: { "name": "Volcano Summit", "internalName": "", },0x44323031: { "name": "Fire Sanctuary", "internalName": "FSMain", },0x42323031: { "name": "Fire Sanctuary", "internalName": "FSBossRoom", },0x46343037: { "name": "Sealed Temple", "internalName": "GoTCutscene", },0x46343034: { "name": "Temple of Hylia", "internalName": "", },0x46303131: { "name": "The Lumpy Pumpkin", "internalName": "", },0x46313033: { "name": "Faron Woods", "internalName": "FaronWoodsFlooded", },0x46323032: { "name": "Eldin Volcano", "internalName": "EldinVolcanoStealth", },0x46323231: { "name": "Volcano Summit", "internalName": "VolcanoSummitFarRight", },0x46333032: { "name": "Lanayru Gorge", "internalName": "", },0x53303030: { "name": "The Goddess's Silent Realm", "internalName": "HyliaSilentRealm", },0x44303033: { "name": "Sky Keep", "internalName": "", },0x46343036: { "name": "Sealed Grounds", "internalName": "SealedGroundsTriforceCutscene", },0x46343033: { "name": "Hylia's Realm", "internalName": "SealedGroundsPast", },0x42343030: { "name": "Demise's Battlefield", "internalName": "DemiseBF", },0x44656d6f: { "name": "Credits", "internalName": "Credits", },0x46303132: { "name": "Batreaux's House", "internalName": "", },0x46303035: { "name": "Orielle and Parrow's House", "internalName": "", },0x46303137: { "name": "Rupin's House", "internalName": "", },0x46303139: { "name": "Bamboo Island", "internalName": "", },
 }
 
 rpLookup = {}
@@ -88,10 +89,8 @@ for id in areas
 
 function WasTransitioningFromSaveOrQuit() => prior(topAreaByte()) == 0
 
-function gameState() => byte(0x00b7773c)
-function FileIsLoading() => gameState() == 1
-function UnlessSavingAndQuitting() => always_true()//disable_when(WasTransitioningFromSaveOrQuit() && IsInAreaByName("Skyloft"), until = repeated(300, IsInAreaByName("Skyloft")))
-    //&& never(Delta(areaId()) != areaId())
+function FileIsLoading() => IsInAreaByName("Skyloft") && (layerId() == 0x1c || layerId() == 0x1a)
+function UnlessSavingAndQuitting() => always_true()
 
 function WasValueJustChanged(mem, oldValue, newValue, deltaMod = mem => Delta(mem))
 {
@@ -108,10 +107,7 @@ function WasBitflagJustSet(mem)
     return WasValueJustChanged(mem, 0, 1)
 }
 
-function WasBitflagJustSetInGame(mem)
-{
-    return WasBitflagJustSet(mem) && !FileIsLoading()
-}
+function WasBitflagJustSetInGame(mem) => WasBitflagJustSet(mem) && !FileIsLoading()
 
 function IsInArea(id) => areaId() == id
 function IsInAreaByName(name)
@@ -170,7 +166,7 @@ rich_presence_conditional_display(IsInArea(areaId()), "{0} • {1} ❤️",
 rich_presence_display("Somewhere in the sky...")
 
 achievement(title = "My Body Is Ready", description = "Obtain the Training Sword.", points = 3, type = "progression",
-    trigger = IsInAreaByName("Sparring Hall") && WasValueJustChangedInGame(equippedSword(), 0, 1)
+    trigger = IsInAreaByName("Sparring Hall") && WasBitflagJustSetInGame(practiceSword())
 )
 
 function descentToTheSurfaceForTheFirstTime() => bit4(0x00955d94)
@@ -262,7 +258,7 @@ function yCoordinate() => float_be(0x005a28bc)
 function zCoordinate() => float_be(0x005a28c0)
 function BattleCheckpointStarted(when, neverWhen = always_false()) => once(when) && never(hp() <= 0) && never(neverWhen)
 achievement(title = "Deft Strikes", type = "missable", points = 5,
-    description = "Defeat the Stalfos in the Skyview Temple without clashing more than three times and without using Spin Attacks (no resurrections).",
+    description = "Defeat the Stalfos in the Skyview Temple without clashing more than three times and without using Spin Attacks (no revives).",
     trigger = BattleCheckpointStarted(xCoordinate() == 0.0 && yCoordinate() == -60.0 && zCoordinate() == -7765.0 && Delta(animationId()) == 0x12d && animationId() == 0x12,
         neverWhen = !IsInAreaByInternalName("SkyviewTemple"))
         && trigger_when(beetleChestAppeared() == 1)
@@ -276,6 +272,31 @@ achievement(title = "Droning On", description = "Obtain the Beetle.", points = 3
     trigger = WasBitflagJustSetInGame(beetle())
 )
 
+function DialogueIdIs(id, includeNullTerminator = true, callback = x => x)
+{
+    offset = 0
+    
+    if (includeNullTerminator)
+    {
+        offset = 1
+    }
+    
+    return ascii_string_equals(dialogueIdAddr(), id, length(id) + offset, callback)
+}
+
+function DialogueIdChangedTo(id, includeNullTerminator = true)
+{
+    offset = 0
+    
+    if (includeNullTerminator)
+    {
+        offset = 1
+    }
+    
+    return ascii_string_equals(dialogueIdAddr(), id, length(id) + offset)
+        && !ascii_string_equals(dialogueIdAddr(), id, length(id) + offset, x => Delta(x))
+}
+
 function fieldPointer() => dword_be(0x00ec936c)
 function ghirahimIHp() => word_be(0x00b68122)
 function activeKunai() => word_be(fieldPointer() - 0x80000000 + 0x29c)
@@ -283,8 +304,7 @@ function ghirahimIXCoord() => float_be(0x00b65008)
 function ghirahimIZCoord() => float_be(0x00b65010)
 function actualXCoord() => float_be(0x00b747c4)
 function actualZCoord() => float_be(0x00b747cc)
-function GhirahimIBattleCheckpointReached() => BattleCheckpointStarted(xCoordinate() == 0.0 && yCoordinate() == 150.0 && zCoordinate() == -1100.0 && prior(animationId()) == 0xffff
-    && animationId() == 0x12,
+function GhirahimIBattleCheckpointReached() => BattleCheckpointStarted(once(DialogueIdChangedTo("BOSS_00_caption")),
     neverWhen = !IsInAreaByInternalName("STBossRoom"))
 function GhirahimIBattleTriggered() => trigger_when(Delta(activeKunai()) > activeKunai())
         && trigger_when(ghirahimIHp() <= 0 && prior(ghirahimIHp()) > 0)
@@ -294,7 +314,7 @@ function GhirahimIBattleTriggered() => trigger_when(Delta(activeKunai()) > activ
 // Limitation: This triggers when his kunai disappear, not just when he's defeated with them. However, the odds of a player finishing him off on the frame that any stray kunai disappear
 // are low. But if this ever does become an issue, we can update the description to specify to defeat him right as his kunai disappear, though it'll be a far less elegant description.
 achievement(title = "Like a Monk", type = "missable", points = 10,
-    description = "Finish off Ghirahim in Skyview Temple with projectiles (no resurrections).",
+    description = "Finish off Ghirahim in Skyview Temple with projectiles (no revives).",
     trigger = GhirahimIBattleCheckpointReached()
         && GhirahimIBattleTriggered()
         && never(hp() <= 0)
@@ -315,18 +335,6 @@ achievement(title = "Skyview Prayers", type = "progression", description = "Obta
 achievement(title = "Heartthrob", description = "Obtain or complete 12 Heart Containers.", points = 10,
     trigger = measured(maxHp() == 72, format = "percent") && WasValueJustChangedInGame(maxHp(), 68, 72)
 )
-
-function DialogueIdIs(id, includeNullTerminator = true, callback = x => x)
-{
-    offset = 0
-    
-    if (includeNullTerminator)
-    {
-        offset = 1
-    }
-    
-    return ascii_string_equals(dialogueIdAddr(), id, length(id) + offset, callback)
-}
 
 achievement(title = "Defenestration Shopping", description = "Leave Beedle's Airshop without buying anything.", points = 1,
     trigger = once(DialogueIdIs("TERY_09")) && once(DialogueIdIs("TERY_10")) && IsInAreaByName("Skyloft")
@@ -396,7 +404,7 @@ function dragonSculpture() => bit7(0x00956fab)
 function boulderComplete() => bit7(0x00956fa8)
 // A "false start" in this case simply means sprinting before the cutscene starts. It's difficult to distinguish between cutscene recovery or Stamina Fruit recovery because both
 // fully recover stamina. Therefore, we need the player to jog normally up to the "starting line," so to speak.
-achievement(title = "Pace Yourself", description = "Escape the rolling boulder on your first attempt in the Earth Temple without recovering stamina with Stamina Fruit (no resurrections; no false starts).",
+achievement(title = "Pace Yourself", description = "Escape the rolling boulder on your first attempt in the Earth Temple without recovering stamina with Stamina Fruit (no revives; no false starts).",
     points = 3, type = "missable",
     trigger = once(dragonSculpture() == 1 && Delta(dragonSculpture()) == 0 && IsInAreaByInternalName("ETMain"))
         && trigger_when(boulderComplete() == 1)
@@ -404,16 +412,18 @@ achievement(title = "Pace Yourself", description = "Escape the rolling boulder o
         && never(stamina() > Delta(stamina()) + 12000)
 )
 
-function ScalderaBattleCheckpointReached() => BattleCheckpointStarted(WasJustInAreaByInternalName("ETMain") && IsInAreaByInternalName("ETBossRoom"),
+function ScalderaBattleCheckpointReached() => BattleCheckpointStarted(IsInAreaByInternalName("ETBossRoom") && Delta(bossPointer()) == 0 && bossPointer() != 0,
     neverWhen = !IsInAreaByInternalName("ETBossRoom"))
-function scalderaHp() => byte(0x00b4dc63)
+function bossPointer() => tbyte_be(0x005769d9)
+function ScalderaHp() => byte(bossPointer() + 0x13)
 function bombsInBombBag() => byte(0x00955ec6) * 2 + bit7(0x00955ec7)
 // This achievement can be done in as few as five bombs, perhaps fewer. However, hitting Scaldera's weak point can be quite finicky, and it's randomly predetermined what parts of its shell
 // will break off first, limiting predictability. May want to consider increasing the point value to 25 to make up for the considerable iteration time, too.
-achievement(title = "Handle with Care", type = "missable", description = "Defeat Scaldera without pulling more than six bombs out of your Bomb Bag (no resurrections).", points = 10,
+achievement(title = "Handle with Care", type = "missable", description = "Defeat Scaldera without pulling more than six bombs out of your Bomb Bag (no revives).", points = 10,
     trigger = ScalderaBattleCheckpointReached()
-        && trigger_when(scalderaHp() <= 0 && Delta(scalderaHp()) > 0)
-        && never(repeated(7, bombsInBombBag() < Delta(bombsInBombBag())))
+        && trigger_when(ScalderaHp() <= 0 && Delta(ScalderaHp()) > 0) && Delta(bossPointer()) != 0
+        && never(repeated(7, Delta(bossPointer()) != 0 && bombsInBombBag() < Delta(bombsInBombBag())))
+        && never(bossPointer() == 0)
 )
 
 function amberTablet() => bit3(0x00955e5a)
@@ -490,9 +500,13 @@ function ImprisonedToeWasJustAttacked()
     return trigger
 }
 
-function ImprisonedICheckpointReached() => BattleCheckpointStarted(once(DialogueIdIs("CF_05")) && once(DialogueIdIs("CF_05"))
+function imprisonedIDefeated() => bit1(0x00955d54)
+function imprisonedIIDefeated() => bit2(0x00955d54)
+function imprisonedIIIDefeated() => bit3(0x00955d54)
+function imprisonedIIntro() => bit6(0x00955d54)
+function ImprisonedICheckpointReached() => BattleCheckpointStarted(Delta(imprisonedIIntro()) == 0 && imprisonedIIntro() == 1 && imprisonedIDefeated() == 0
     && IsInAreaByInternalName("SealedGroundsCutscene"), neverWhen = !IsInAreaByInternalName("SealedGroundsCutscene") || DialogueIdIs("CF_47")) // Nonstandard game over dialogue
-achievement(title = "What Am I, A Podiatrist?", description = "Defeat the Imprisoned I without attacking its toes (no resurrections).", points = 5, type = "missable",
+achievement(title = "What Am I, A Podiatrist?", description = "Defeat the Imprisoned I without attacking its toes (no revives).", points = 5, type = "missable",
     trigger = ImprisonedICheckpointReached() && never(playerSealPromptI() == 1)
         && never(ImprisonedToeWasJustAttacked())
         && trigger_when(imprisonedIHp() == 0 && Delta(imprisonedIHp()) == 1)
@@ -534,11 +548,10 @@ achievement(title = "Swimming Phenom", description = "Obtain the Water Dragon's 
 )
 
 function tripleStalfosVictory() => bit0(0x00956f87)
-function TripleStalfosCheckpointReached() => BattleCheckpointStarted(xCoordinate() == 0.0 && yCoordinate() == 150.0 && zCoordinate() == -1600.0 && prior(animationId()) == 0x12d
-    && animationId() == 0x12 && tripleStalfosVictory() == 0 && waterDragonsScale() == 1,
+function TripleStalfosCheckpointReached() => BattleCheckpointStarted(once(IsInAreaByInternalName("STBossRoom") && WasJustInAreaByInternalName("SkyviewTemple")) && tripleStalfosVictory() == 0 && waterDragonsScale() == 1,
     neverWhen = !IsInAreaByInternalName("STBossRoom"))
 achievement(title = "Respect for the Undead", type = "missable", points = 5,
-    description = "Defeat the Stalfos trio in the Skyview Temple without pulling out a bomb (no resurrections).",
+    description = "Defeat the Stalfos trio in the Skyview Temple without pulling out a bomb (no revives).",
     trigger = TripleStalfosCheckpointReached()
         && trigger_when(tripleStalfosVictory() == 1)
         && never(bombsInBombBag() < Delta(bombsInBombBag()))
@@ -586,9 +599,8 @@ for id in attackIds
 
 function stalmasterVictoryAncientCistern() => bit1(0x00956f94)
 achievement(title = "Stunlocked in Combat", points = 10,
-    description = "Defeat the Stalmaster in the Ancient Cistern using only follow-up attacks within three seconds of a parry (no resurrections).", type = "missable",
-    trigger = BattleCheckpointStarted(xCoordinate() == 0.0 && yCoordinate() == -2250.0 && zCoordinate() == 350.0 && prior(animationId()) == 0x12d
-            && animationId() == 0x12 && stalmasterVictoryAncientCistern() == 0,
+    description = "Defeat the Stalmaster in the Ancient Cistern using only follow-up attacks within three seconds of a parry (no revives).", type = "missable",
+    trigger = BattleCheckpointStarted(once(Delta(yCoordinate()) >= -2000.0 && yCoordinate() < -2000.0) && stalmasterVictoryAncientCistern() == 0,
             neverWhen = !IsInAreaByInternalName("ACMain"))
         && trigger_when(stalmasterVictoryAncientCistern() == 1)
         && neverUsedAttackTrigger
@@ -621,9 +633,8 @@ function JustUsedTheWhip()
     return trigger
 }
 
-achievement(title = "Getting Right to the Stabbing", type = "missable", description = "Defeat Koloktos without whipping more than eight times (no resurrections).", points = 5,
-    trigger = BattleCheckpointStarted(xCoordinate() == 0.0 && yCoordinate() == 150.0 && zCoordinate() == 850.0 && prior(animationId()) == 0x26
-            && animationId() == 0x12 && koloktosVictory() == 0,
+achievement(title = "Getting Right to the Stabbing", type = "missable", description = "Defeat Koloktos without whipping more than eight times (no revives).", points = 5,
+    trigger = BattleCheckpointStarted(once(DialogueIdChangedTo("BOSS_04_caption")) && koloktosVictory() == 0,
             neverWhen = !IsInAreaByInternalName("ACBossRoom"))
         && trigger_when(koloktosVictory() == 1)
         && never(repeated(9, JustUsedTheWhip()))
@@ -666,7 +677,7 @@ achievement(title = "Skulltula-Man", description = "Obtain the Clawshots.", type
 )
 
 function scervoVictory() => bit1(0x00956fef)
-achievement(title = "Three Strikes, And...", description = "Defeat LD-002G Scervo without getting hit more than twice (no resurrections).", type = "missable", points = 10,
+achievement(title = "Three Strikes, And...", description = "Defeat LD-002G Scervo without getting hit more than twice (no revives).", type = "missable", points = 10,
     trigger = BattleCheckpointStarted(prior(animationId()) == 0x10c && animationId() == 0x26 && scervoVictory() == 0,
             neverWhen = !IsInAreaByInternalName("SMain"))
         && trigger_when(scervoVictory() == 1)
@@ -690,7 +701,7 @@ achievement(title = "Smiter", description = "Upgrade the Iron Bow into the Sacre
 
 function arrowsInQuiver() => byte(0x00955ec7) & 0x7f
 function tentalusVictory() => bit2(0x00956ff3)
-achievement(title = "Eyecupuncture", description = "Defeat Tentalus using ten arrows or fewer (no resurrections).", type = "missable", points = 10,
+achievement(title = "Eyecupuncture", description = "Defeat Tentalus using ten arrows or fewer (no revives).", type = "missable", points = 10,
     trigger = BattleCheckpointStarted(Delta(animationId()) != 0xe && animationId() == 0xe && tentalusVictory() == 0,
             neverWhen = !IsInAreaByInternalName("SBossRoom"))
         && trigger_when(tentalusVictory() == 1)
@@ -743,13 +754,14 @@ function guardianPotionPlusTimeLeft() => word_be(0x0095a762)
 function AnyGuardianPotionEffectIsActive() => guardianPotionTimeLeft() > 0 || guardianPotionPlusTimeLeft() > 0
 function ghirahimIIDefeated() => bit5(0x00956fc6)
 function ghirahimIIHp() => word_be(0x00b6c10a)
+function HeroModeActive() => bit3(0x00955d62) == 1
 achievement(title = "Bee Stings", type = "missable", points = 5,
-    description = "Defeat Ghirahim in the Fire Sanctuary without getting hit by his swords (no resurrections; no Guardian Potions).",
-    trigger = BattleCheckpointStarted(xCoordinate() == 0.0 && yCoordinate() == 150.0 && zCoordinate() == 900.0 && prior(animationId()) == 0x1bb
-            && animationId() == 0x12,
+    description = "Defeat Ghirahim in the Fire Sanctuary without getting hit by his swords (no revives; no Guardian Potions).",
+    trigger = BattleCheckpointStarted(once(DialogueIdChangedTo("BOSS_06_caption")),
             neverWhen = !IsInAreaByInternalName("FSBossRoom"))
         && trigger_when(ghirahimIIDefeated() == 1)
-        && never(Delta(hp()) - hp() > 2)
+        && never(Delta(hp()) - hp() > 2 && !HeroModeActive())
+        && never(Delta(hp()) - hp() > 4 && HeroModeActive())
         && never(Delta(ghirahimIIDefeated()) == 1)
         && never(AnyGuardianPotionEffectIsActive())
 )
@@ -763,9 +775,9 @@ achievement(title = "The Predecessor", type = "progression", points = 3,
 function imprisonedIIHp() => byte(0x00b18f35)
 function groosenatorState() => byte(0x00b69db3)
 function playerSealPromptII() => bit2(0x00956f6b)
-function ImprisonedIICheckpointReached() => BattleCheckpointStarted(once(DialogueIdIs("BOSS_07"))
+function ImprisonedIICheckpointReached() => BattleCheckpointStarted(Delta(imprisonedIIntro()) == 0 && imprisonedIIntro() == 1 && imprisonedIDefeated() == 1 && imprisonedIIDefeated() == 0
     && IsInAreaByInternalName("SealedGroundsCutscene"), neverWhen = !IsInAreaByInternalName("SealedGroundsCutscene") || DialogueIdIs("CF_47")) // Nonstandard game over dialogue
-achievement(title = "Nice Paperweight, Groose", description = "Defeat the Imprisoned II without firing more than two shots from the Groosenator (no resurrections).", points = 25, type = "missable",
+achievement(title = "Nice Paperweight, Groose", description = "Defeat the Imprisoned II without firing more than two shots from the Groosenator (no revives).", points = 25, type = "missable",
     trigger = ImprisonedIICheckpointReached() && never(playerSealPromptII() == 1)
         && never(repeated(3, Delta(groosenatorState()) == 1 && groosenatorState() == 2))
         && trigger_when(imprisonedIIHp() == 0 && Delta(imprisonedIIHp()) == 1)
@@ -777,11 +789,13 @@ achievement(title = "Hylia's Chosen", type = "progression", points = 3,
     trigger = WasBitflagJustSetInGame(trueMasterSword())
 )
 
-function targetsScore() => byte(0x00af0f63)
-function targetsTimeRemaining() => byte(0x00af1aeb)
+function timerPointer() => tbyte_be(0x005772b9)
+function TimeElapsedInMinigame() => dword_be(timerPointer() + 0x7d8)
+function SpiralChargeMinigameTimeLeft() => dword_be(timerPointer() + 0x7dc)
+function targetsScore() => byte(timerPointer() - 0x3ad)
 achievement(title = "Certified Pilot", type = "missable", description = "Complete Instructor Owlan's Spiral Charge test within 90 seconds.", points = 10,
     trigger = once(DialogueIdIs("SHINA_30"))
-        && trigger_when(Delta(targetsScore()) == 9 && targetsScore() == 10) && targetsTimeRemaining() >= 30
+        && trigger_when(Delta(targetsScore()) == 9 && targetsScore() == 10) && SpiralChargeMinigameTimeLeft() >= 30
         && never(!IsInAreaByName("The Sky"))
 )
 
@@ -798,7 +812,7 @@ for id in spinIds
     usedAttackDuringPhase3Trigger = usedAttackDuringPhase3Trigger || once(bilocyteHp() == 0x124) && JustUsedAttack(id)
 }
 
-achievement(title = "So Uncivilized", type = "missable", description = "Defeat Bilocyte without using your sword during its third phase (no resurrections).", points = 10,
+achievement(title = "So Uncivilized", type = "missable", description = "Defeat Bilocyte without using your sword during its third phase (no revives).", points = 10,
     trigger = BattleCheckpointStarted(once(DialogueIdIs("BOSS_08_", false) && !DialogueIdIs("BOSS_08_", false, x => Delta(x))) && IsInAreaByName("Inside the Thunderhead"),
             neverWhen = !IsInAreaByName("Inside the Thunderhead"))
         && trigger_when(CreateChain([ bilocyteHp() == 0x124, bilocyteHp() == 0 ], x => once(x)))
@@ -808,9 +822,10 @@ achievement(title = "So Uncivilized", type = "missable", description = "Defeat B
 function imprisonedIIIHp() => byte(0x00b16c3d)
 function groosenatorState() => byte(0x00b69db3)
 function playerSealPromptIII() => bit3(0x00956f6b)
-function ImprisonedIIICheckpointReached() => BattleCheckpointStarted(once(DialogueIdIs("BOSS_09") && playerSealPromptIII() == 0 && playerSealPromptII() == 1)
+function ImprisonedIIICheckpointReached() => BattleCheckpointStarted(Delta(imprisonedIIntro()) == 0 && imprisonedIIntro() == 1 && imprisonedIDefeated() == 1 && imprisonedIIDefeated() == 1
+    && imprisonedIIIDefeated() == 0
     && IsInAreaByInternalName("SealedGroundsCutscene"), neverWhen = !IsInAreaByInternalName("SealedGroundsCutscene") || DialogueIdIs("CF_47")) // Nonstandard game over dialogue
-achievement(title = "For Display Only", description = "Defeat the Imprisoned III without firing a single bomb from the Groosenator (no resurrections).",
+achievement(title = "For Display Only", description = "Defeat the Imprisoned III without firing a single bomb from the Groosenator (no revives).",
     points = 10, type = "missable",
     trigger = ImprisonedIIICheckpointReached() && never(playerSealPromptIII() == 1)
         && never(Delta(groosenatorState()) == 1 && groosenatorState() == 2)
@@ -888,7 +903,7 @@ function hitsOnGhirahimIIIPhase1() => byte(0x00b6b42d)
 function cameraLeftRightYaw() => float_be(0x00590b38)
 function cameraForwardBackwardYaw() => float_be(0x00590b40)
 function FinishedGhirahimIIIPhase1() => hitsOnGhirahimIIIPhase1() == 3 && Delta(hitsOnGhirahimIIIPhase1()) == 2
-achievement(title = "Impenetrable", type = "missable", description = "Finish Ghirahim III's first phase without a shield and without him slipping behind you (no resurrections).", points = 5,
+achievement(title = "Impenetrable", type = "missable", description = "Finish Ghirahim III's first phase without a shield and without him slipping behind you (no revives).", points = 5,
     trigger = BattleCheckpointStarted(once(DialogueIdIs("BOSS_10_", false) && !DialogueIdIs("BOSS_10_", false, x => Delta(x))) && IsInAreaByName("Hylia's Realm"),
             neverWhen = !IsInAreaByName("Hylia's Realm"))
         && trigger_when(FinishedGhirahimIIIPhase1())
@@ -901,7 +916,7 @@ function ShieldDamageWasJustTaken() => AllPouchItemsWhere(item => item.id() >= 0
 function ghirahimIIIPhase2HP() => word_be(0x00b670fe)
 function ghirahimIIIPhase3HP() => word_be(0x00b6578a)
 function ghirahimIIIDefeated() => bit4(0x955d80)
-achievement(title = "Skilled Sentinel", type = "missable", description = "Defeat Ghirahim III's post-first phases without taking shield damage (no resurrections; no Hylian Shield).", points = 5,
+achievement(title = "Skilled Sentinel", type = "missable", description = "Defeat Ghirahim III's post-first phases without taking shield damage (no revives; no Hylian Shield).", points = 5,
     trigger = BattleCheckpointStarted(FinishedGhirahimIIIPhase1() && IsInAreaByName("Hylia's Realm"),
             neverWhen = !IsInAreaByName("Hylia's Realm"))
         && never(ShieldDamageWasJustTaken())
@@ -909,7 +924,7 @@ achievement(title = "Skilled Sentinel", type = "missable", description = "Defeat
         && trigger_when(ghirahimIIIPhase2HP() == 0 && ghirahimIIIPhase3HP() == 0 && Delta(ghirahimIIIPhase3HP()) > 0)
 )
 
-achievement(title = "The Agahnim Gambit", description = "Defeat Demise without preparing a Skyward Strike (no resurrections).", points = 5,
+achievement(title = "The Agahnim Gambit", description = "Defeat Demise without preparing a Skyward Strike (no revives).", points = 5,
     trigger = BattleCheckpointStarted(once(DialogueIdIs("BOSS_11_", false) && !DialogueIdIs("BOSS_11_", false, x => Delta(x))) && IsInAreaByName("Demise's Battlefield"),
             neverWhen = !IsInAreaByName("Demise's Battlefield"))
         && never(animationId() == 0x195)
@@ -921,7 +936,6 @@ achievement(title = "By Your Own Hand", type = "win_condition", description = "D
         && never(!IsInAreaByName("Credits"))
 )
 
-function HeroModeActive() => bit3(0x00955d62) == 1
 achievement(title = "Ward of the Sky", description = "Complete the game on Hero Mode.", points = 25, type = "missable",
     trigger = repeated(270, once(WasJustInAreaByInternalName("SealedTemplePresent")) && IsInAreaByName("Credits")) && HeroModeActive()
         && never(!IsInAreaByName("Credits"))
@@ -1142,13 +1156,13 @@ achievement(title = "I Object!", description = "Give Cawlin's Letter to Karane a
 
 function peatriceSidequestComplete() => bit5(0x00955d8a)
 function acceptedPeatrice() => bit6(0x00955d8a)
-function rejectedPeatrice() => bit1(0x00955d8d)
+function talkedToPeaterAfterPeatrice() => bit1(0x00955d8d)
 achievement(title = "The Thousand-Year Itch", description = "Accept Peatrice's affections and see Fi's reaction.", points = 1, type = "missable",
     trigger = acceptedPeatrice() == 1 && !DialogueIdIs("KEN5_208_2", false) && DialogueIdIs("KEN5_208_2", false, x => Delta(x))
 )
 
 achievement(title = "The Virtue of Fidelity", description = "Reject Peatrice's affections and inform her father.", points = 1, type = "missable",
-    trigger = rejectedPeatrice() == 1 && WasBitflagJustSetInGame(rejectedPeatrice())
+    trigger = talkedToPeaterAfterPeatrice() == 1 && WasBitflagJustSetInGame(talkedToPeaterAfterPeatrice()) && acceptedPeatrice() == 0
 )
 
 function batreauxIsHuman() => bit6(0x00955d70)
@@ -1158,7 +1172,7 @@ achievement(title = "I'm a Real Boy!", description = "Give 80 Gratitude Crystals
 
 function BugHeavenChoseBeginner() => once(Delta(rupees()) - rupees() == 20)
 function BugHeavenChoseWrangler() => ThrillDiggerChoseIntermediate()
-function BugHeavenStarted() => bugHeavenStartState() == 1 && IsInAreaByName("Inside the Thunderhead")
+function BugHeavenStarted() => bugHeavenStartState() == 1 && never(!IsInAreaByName("Inside the Thunderhead"))
 function PumpkinShootingStarted() => bugHeavenStartState() == 1 && IsInAreaByName("Skyloft")
 function bugHeavenStartState() => bit3(0x955D6C) // This value is used for both Bug Heaven and the pumpkin shooting minigame.
 function bugHeavenFinishState() => bit4(0x955D6C)
@@ -1202,7 +1216,7 @@ leaderboard(title = "Bug Heaven - Beginner", description = "Complete the Bug Beg
 
 leaderboard(title = "Bug Heaven - Wrangler", description = "Complete the Bug Wrangler course for Bug Heaven as quickly as you can.",
     start = BugHeavenStarted() && BugHeavenChoseWrangler() && never(BugHeavenCanceled()) && never(BugHeavenCleanedUp()),
-    cancel = BugHeavenCanceled() && never(BugHeavenCanceled()),
+    cancel = BugHeavenCanceled(),
     submit = BugHeavenFinished() && never(BugHeavenCleanedUp()),
     value = max_of(BugHeavenTime(), 0),
     lower_is_better = true,
@@ -1237,8 +1251,6 @@ function RicketyCoasterChoseHeartStopping() => ricketyCoasterDifficulty() == 1
 function RicketyCoasterFinished() => Delta(ricketyCoasterFinishState()) == 0 && ricketyCoasterFinishState() == 1
 function RicketyCoasterCanceled() => bit4(0x00955d8c) == 1
 function RicketyCoasterCleanedUp() => Delta(ricketyCoasterFinishState()) == 1 && ricketyCoasterFinishState() == 0
-function timerPointer() => tbyte_be(0x005772b9)
-function TimeElapsedInMinigame() => dword_be(timerPointer() + 0x7d8)
 
 // My record: 0:29.53
 achievement(title = "Overachieving Karter", description = "Complete the Scary track in Rickety Coaster within " + SecondsToFormat(rcScaryTimeLimit()) + ".", points = 5,
@@ -1384,16 +1396,17 @@ function BossTimeTrialCompleted(prereq) => BattleCheckpointStarted(BossTimeTrial
 function WonBossTimeTrialWithinTimeInSeconds(areaInternalName, timeLimit, prereq) => BossTimeTrialStarted(prereq)
         && trigger_when(BossTimeTrialCompleted(prereq)) && TimeElapsedInMinigame() <= timeLimit * 1000
         && IsInAreaByInternalName(areaInternalName) && never(hp() <= 0)
+        && never(WasJustInAreaByInternalName(areaInternalName) && IsInAreaByName("Lanayru Gorge"))
 
 function CreateBossRushTimeTrialAchievementAndLeaderboard(title, points, areaInternalName, timeLimit, bossDisplayName, prereq = always_true(), alsoOnce = always_true(), type = "")
 {   
     achievement(title = title, description = format("Defeat {0} within {1} in the Thunder Dragon's Lightning Round.", bossDisplayName, SecondsToFormat(timeLimit)), points = points,
         type = type,
-        trigger = WonBossTimeTrialWithinTimeInSeconds(areaInternalName, timeLimit, prereq) && once(alsoOnce) && never(isDoingBossTimeTrial() == 0)
+        trigger = WonBossTimeTrialWithinTimeInSeconds(areaInternalName, timeLimit, prereq) && once(alsoOnce) && never(isDoingBossTimeTrial() == 0) && never(hp() <= 0)
     )
     
     leaderboard(title = title, description = format("Defeat {0} in the Thunder Dragon's Lightning Round as quickly as you can.", bossDisplayName),
-        start = BossTimeTrialStarted(prereq) && never(BossJustDefeatedInBossRush()) && once(alsoOnce) && never(!prereq) && never(hp() <= 0) && IsInAreaByInternalName(areaInternalName),
+        start = BossTimeTrialStarted(prereq) && never(BossJustDefeatedInBossRush()) && once(alsoOnce) && never(hp() <= 0) && IsInAreaByInternalName(areaInternalName),
         cancel = hp() <= 0,
         submit = BossTimeTrialCompleted(prereq),
         value = TimeElapsedInMinigame() / 10,
@@ -1411,13 +1424,9 @@ CreateBossRushTimeTrialAchievementAndLeaderboard(title = "Evil's Bane - Scaldera
 // My record: 1:06.93
 CreateBossRushTimeTrialAchievementAndLeaderboard(title = "Evil's Bane - Moldarach", points = 10, areaInternalName = "LMFBossRoom", timeLimit = 90, bossDisplayName = "Moldarach")
 
-function imprisonedIDefeated() => bit1(0x00955d54)
-function imprisonedIIDefeated() => bit2(0x00955d54)
-function imprisonedIIIDefeated() => bit3(0x00955d54)
-
 // My record: 1:30.89
 CreateBossRushTimeTrialAchievementAndLeaderboard(title = "Evil's Bane - Imprisoned I", points = 10, areaInternalName = "SealedGroundsCutscene", timeLimit = 120, bossDisplayName = "the Imprisoned I",
-    prereq = imprisonedIDefeated() == 0)
+    prereq = imprisonedIDefeated() == 0 && Delta(imprisonedIDefeated()) == 1)
 
 // My record: 2:28.59
 CreateBossRushTimeTrialAchievementAndLeaderboard(title = "Evil's Bane - Koloktos", points = 10, areaInternalName = "ACBossRoom", timeLimit = 60, bossDisplayName = "Koloktos")
@@ -1427,22 +1436,22 @@ CreateBossRushTimeTrialAchievementAndLeaderboard(title = "Evil's Bane - Tentalus
 
 // My record: 2:02.06
 CreateBossRushTimeTrialAchievementAndLeaderboard(title = "Evil's Bane - Imprisoned II", points = 25, areaInternalName = "SealedGroundsCutscene", timeLimit = 150,
-    bossDisplayName = "the Imprisoned II", prereq = imprisonedIIDefeated() == 0)
+    bossDisplayName = "the Imprisoned II", prereq = imprisonedIIDefeated() == 0 && Delta(imprisonedIIDefeated()) == 1)
     
 // My record: 0:33.49
 CreateBossRushTimeTrialAchievementAndLeaderboard(title = "Evil's Bane - Ghirahim II", points = 10, areaInternalName = "FSBossRoom", timeLimit = 55, bossDisplayName = "Ghirahim II")
 
 // My record: 1:26.43
 CreateBossRushTimeTrialAchievementAndLeaderboard(title = "Evil's Bane - Imprisoned III", points = 25, areaInternalName = "SealedGroundsCutscene", timeLimit = 130,
-    bossDisplayName = "the Imprisoned III", prereq = imprisonedIIIDefeated() == 0)
+    bossDisplayName = "the Imprisoned III", prereq = imprisonedIIIDefeated() == 0 && Delta(imprisonedIIIDefeated()) == 1)
 
 // My record: 2:41.09
 CreateBossRushTimeTrialAchievementAndLeaderboard(title = "Evil's Bane - Horde", points = 10, areaInternalName = "SealedGroundsPast", timeLimit = 180, bossDisplayName = "the horde",
-    prereq = ghirahimIIIDefeated() == 0, alsoOnce = yCoordinate() >= 7750.375 && yCoordinate() <= 7750.4 && TimeElapsedInMinigame() == 0)
+    alsoOnce = yCoordinate() >= 7750.375 && yCoordinate() <= 7750.4 && TimeElapsedInMinigame() == 0)
 
 // My record: 2:05.99
 CreateBossRushTimeTrialAchievementAndLeaderboard(title = "Evil's Bane - Ghirahim III", points = 10, areaInternalName = "SealedGroundsPast", timeLimit = 160, bossDisplayName = "Ghirahim III",
-    prereq = ghirahimIIIDefeated() == 0, alsoOnce = yCoordinate() == 4650.0 && TimeElapsedInMinigame() == 0, type = "missable")
+alsoOnce = yCoordinate() == 4650.0 && TimeElapsedInMinigame() == 0, type = "missable")
 
 // My record: 1:17.83
 CreateBossRushTimeTrialAchievementAndLeaderboard(title = "Evil's Bane - Demise", points = 25, areaInternalName = "DemiseBF", timeLimit = 90, bossDisplayName = "Demise", type = "missable")
