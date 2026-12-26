@@ -2,7 +2,7 @@
 // #ID = 2781
 // #subset-ID = 25083
 
-function generateBonusAchievements() => true
+function generateBonusAchievements() => false
 function TRUE() => 1
 function FALSE() => 0
 function Delta(mem) => prev(mem)
@@ -24,10 +24,13 @@ function HasLowEnoughAP() => apBoostsUsedOnSora() <= 52
 function HasFewPowerBoosts() => powerBoostsUsedOnSora() <= 1
 function HasFewMagicBoosts() => magicBoostsUsedOnSora() <= 1
 function HasFewDefenseBoosts() => defenseBoostsUsedOnSora() <= 1
+function equippedKeybladeId() => word(0x0032e020)
+function HasFatalCrestEquipped() => equippedKeybladeId() == 0x1f1
 
 function IsSatisfyingLevel1CriticalModeConditions()
 {
     return IsLevel1() && IsOnCriticalMode() && HasLowEnoughAP() && HasFewPowerBoosts() && HasFewMagicBoosts() && HasFewDefenseBoosts()
+        && !HasFatalCrestEquipped()
 }
 
 function xachievement(title, description, points, trigger, badge = "00000", id = 0, type = "")
@@ -85,7 +88,7 @@ areas = {
 }
 
 registeredEvents = {
-2: { "eventKey": "Twilight Thorn", "locationCode": "StationOfAwakening", "eventId": 0x9d, "score": 1, "isBoss": 1, "lv1": 1, "isProper": 0, "achId": 375937, "badgeId": "422503", "loseOnGimmick0": 0, "guestMustSurvive": 0 },3: { "eventKey": "Axel", "locationCode": "BasementHallAxel", "eventId": 0x89, "score": 5, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375938, "badgeId": "422504", "loseOnGimmick0": 0, "guestMustSurvive": 0 },4: { "eventKey": "Shan-Yu", "locationCode": "PalaceGate", "eventId": 0x4b, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375939, "badgeId": "422505", "loseOnGimmick0": 1, "guestMustSurvive": 0 },5: { "eventKey": "Thresholder", "locationCode": "Undercroft", "eventId": 0x48, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 0, "achId": 375940, "badgeId": "422506", "loseOnGimmick0": 0, "guestMustSurvive": 0 },6: { "eventKey": "Dark Thorn", "locationCode": "BallroomBattle", "eventId": 0x4f, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 0, "achId": 375941, "badgeId": "422507", "loseOnGimmick0": 0, "guestMustSurvive": 0 },7: { "eventKey": "Cerberus", "locationCode": "CaveOfTheDeadEntrance", "eventId": 0x72, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375942, "badgeId": "422508", "loseOnGimmick0": 0, "guestMustSurvive": 0 },8: { "eventKey": "Olympus Pete", "locationCode": "UnderworldLock2", "eventId": 0x74, "score": 5, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375943, "badgeId": "422509", "loseOnGimmick0": 0, "guestMustSurvive": 0 },9: { "eventKey": "Timeless Pete", "locationCode": "RiverWharf", "eventId": 0x35, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375944, "badgeId": "422510", "loseOnGimmick0": 0, "guestMustSurvive": 0 },10: { "eventKey": "Hydra", "locationCode": "ColiseumGatesRuined", "eventId": 0xab, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 0, "achId": 375945, "badgeId": "422511", "loseOnGimmick0": 0, "guestMustSurvive": 0 },11: { "eventKey": "Barbossa", "locationCode": "PortHeap", "eventId": 0x3c, "score": 25, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375946, "badgeId": "422512", "loseOnGimmick0": 0, "guestMustSurvive": 1 },12: { "eventKey": "Prison Keeper", "locationCode": "HalloweenHill", "eventId": 0x34, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 0, "achId": 375947, "badgeId": "422513", "loseOnGimmick0": 0, "guestMustSurvive": 0 },13: { "eventKey": "Oogie Boogie", "locationCode": "HalloweenFactory", "eventId": 0x37, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375948, "badgeId": "422514", "loseOnGimmick0": 0, "guestMustSurvive": 0 },14: { "eventKey": "Volcano and Blizzard Lords", "locationCode": "AgrabahPalace", "eventId": 0x3b, "score": 5, "isBoss": 1, "lv1": 1, "isProper": 0, "achId": 375949, "badgeId": "422515", "loseOnGimmick0": 0, "guestMustSurvive": 0 },15: { "eventKey": "Scar", "locationCode": "PridePeakBattle", "eventId": 0x37, "score": 25, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375950, "badgeId": "422516", "loseOnGimmick0": 0, "guestMustSurvive": 0 },16: { "eventKey": "Pain and Panic Cup", "locationCode": "ColiseumTourney1", "eventId": 0xbd, "score": 10, "isBoss": 0, "lv1": 0, "isProper": 1, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },17: { "eventKey": "Monitors", "locationCode": "SpaceDataspace", "eventId": 0x36, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 1, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },18: { "eventKey": "Hostile Program", "locationCode": "SpaceIOTowerHallway", "eventId": 0x37, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 0, "achId": 375951, "badgeId": "422517", "loseOnGimmick0": 0, "guestMustSurvive": 0 },19: { "eventKey": "Demyx", "locationCode": "CastleGate", "eventId": 0x37, "score": 25, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375952, "badgeId": "422518", "loseOnGimmick0": 0, "guestMustSurvive": 0 },20: { "eventKey": "Battle of 1000 Heartless", "locationCode": "GreatMaw", "eventId": 0x42, "score": 10, "isBoss": 0, "lv1": 1, "isProper": 1, "achId": 375953, "badgeId": "422519", "loseOnGimmick0": 0, "guestMustSurvive": 0 },21: { "eventKey": "Storm Rider", "locationCode": "ImperialSquare", "eventId": 0x4f, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 0, "achId": 375954, "badgeId": "422520", "loseOnGimmick0": 0, "guestMustSurvive": 0 },22: { "eventKey": "Xaldin", "locationCode": "BeastBridge", "eventId": 0x52, "score": 25, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375955, "badgeId": "422521", "loseOnGimmick0": 0, "guestMustSurvive": 0 },23: { "eventKey": "Hades", "locationCode": "ColiseumTourneyHades", "eventId": 0xca, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375956, "badgeId": "422522", "loseOnGimmick0": 0, "guestMustSurvive": 0 },24: { "eventKey": "Grim Reaper II", "locationCode": "PortHarbor", "eventId": 0x36, "score": 5, "isBoss": 1, "lv1": 1, "isProper": 0, "achId": 375957, "badgeId": "422523", "loseOnGimmick0": 0, "guestMustSurvive": 0 },25: { "eventKey": "Experiment", "locationCode": "HalloweenPlaza", "eventId": 0x40, "score": 25, "isBoss": 1, "lv1": 1, "isProper": 0, "achId": 375958, "badgeId": "422524", "loseOnGimmick0": 0, "guestMustSurvive": 0 },26: { "eventKey": "Sandswept Ruins Escape", "locationCode": "AgrabahSand", "eventId": 0x3d, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 1, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },27: { "eventKey": "Jafar", "locationCode": "AgrabahAbove", "eventId": 0x3e, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375959, "badgeId": "422525", "loseOnGimmick0": 0, "guestMustSurvive": 0 },28: { "eventKey": "Groundshaker", "locationCode": "PrideSavannahBattle", "eventId": 0x3b, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 0, "achId": 375960, "badgeId": "422526", "loseOnGimmick0": 0, "guestMustSurvive": 0 },29: { "eventKey": "Solar Sailer", "locationCode": "SpaceSailerBattle", "eventId": 0x39, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 1, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },30: { "eventKey": "MCP", "locationCode": "SpaceCore", "eventId": 0x3b, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 0, "achId": 375961, "badgeId": "422527", "loseOnGimmick0": 0, "guestMustSurvive": 0 },31: { "eventKey": "Sephiroth", "locationCode": "DarkDepths", "eventId": 0x4b, "score": 50, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375962, "badgeId": "422528", "loseOnGimmick0": 0, "guestMustSurvive": 0 },32: { "eventKey": "Roxas", "locationCode": "NeverStation", "eventId": 0x41, "score": 5, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375963, "badgeId": "422529", "loseOnGimmick0": 0, "guestMustSurvive": 0 }, 33: { "eventKey": "Xigbar", "locationCode": "NeverHall", "eventId": 0x39, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375964, "badgeId": "422530", "loseOnGimmick0": 0, "guestMustSurvive": 0 },34: { "eventKey": "Luxord", "locationCode": "NeverDivide", "eventId": 0x3a, "score": 5, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375965, "badgeId": "422751", "loseOnGimmick0": 1, "guestMustSurvive": 0 },35: { "eventKey": "Saïx", "locationCode": "NeverImpasse", "eventId": 0x38, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375967, "badgeId": "422532", "loseOnGimmick0": 0, "guestMustSurvive": 0 },36: { "eventKey": "Xemnas I", "locationCode": "NeverContortion", "eventId": 0x3b, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375968, "badgeId": "422533", "loseOnGimmick0": 0, "guestMustSurvive": 0 },37: { "eventKey": "Xemnas Cannons", "locationCode": "NeverCannons", "eventId": 0x45, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },38: { "eventKey": "Ending Sequence", "locationCode": "DarkMargin", "eventId": 0x3a, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 1, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },39: { "eventKey": "Final Xemnas", "locationCode": "NeverFinal", "eventId": 0x4a, "score": 50, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375969, "badgeId": "422534", "loseOnGimmick0": 0, "guestMustSurvive": 1 },40: { "eventKey": "Mail Delivery", "locationCode": "StationHeights", "eventId": 0xc3, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },41: { "eventKey": "Cargo Climb", "locationCode": "StationHeights", "eventId": 0xc1, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },42: { "eventKey": "Grandstander", "locationCode": "StationHeights", "eventId": 0xc2, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },43: { "eventKey": "Poster Duty", "locationCode": "TramCommon", "eventId": 0xc9, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },44: { "eventKey": "Bumble-Buster", "locationCode": "TramCommon", "eventId": 0xc8, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },45: { "eventKey": "Junk Sweep", "locationCode": "TramCommon", "eventId": 0xc7, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },46: { "eventKey": "Struggle: Hayner", "locationCode": "Sandlot", "eventId": 0xb6, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },47: { "eventKey": "Struggle: Setzer", "locationCode": "Sandlot", "eventId": 0xb7, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },48: { "eventKey": "Struggle: Seifer", "locationCode": "Sandlot", "eventId": 0xb8, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },49: { "eventKey": "Skateboard Street Rave", "locationCode": "TramCommon", "eventId": 0xbb, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },50: { "eventKey": "Zexion’s Absent Silhouette", "locationCode": "DestinyStorm", "eventId": 0x97, "score": 5, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375970, "badgeId": "422535", "loseOnGimmick0": 0, "guestMustSurvive": 0 }, 51: { "eventKey": "Marluxia’s Absent Silhouette", "locationCode": "StationOfOblivion", "eventId": 0x91, "score": 5, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375971, "badgeId": "422536", "loseOnGimmick0": 0, "guestMustSurvive": 0 }, 52: { "eventKey": "Larxene’s Absent Silhouette", "locationCode": "StationOfOblivion2", "eventId": 0x9b, "score": 5, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375972, "badgeId": "422537", "loseOnGimmick0": 0, "guestMustSurvive": 0 }, 53: { "eventKey": "Lexaeus’s Absent Silhouette", "locationCode": "StationOfOblivion2", "eventId": 0x8e, "score": 5, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375973, "badgeId": "422538", "loseOnGimmick0": 0, "guestMustSurvive": 0 }, 54: { "eventKey": "Vexen’s Absent Silhouette", "locationCode": "StationOfOblivionMansion", "eventId": 0x73, "score": 5, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375974, "badgeId": "422539", "loseOnGimmick0": 0, "guestMustSurvive": 0 }, 55: { "eventKey": "Phil’s Training – Maniac Mode", "locationCode": "ColiseumGatesRuined2", "eventId": 0x8f, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },56: { "eventKey": "Skateboard Freestyle", "locationCode": "Borough", "eventId": 0x64, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },57: { "eventKey": "Skateboard Time Attack", "locationCode": "PortTown", "eventId": 0x58, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },58: { "eventKey": "Skateboard Sand Slider", "locationCode": "Agrabah", "eventId": 0x6e, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },59: { "eventKey": "Skateboard Workshop Rave", "locationCode": "HalloweenFactory", "eventId": 0x4b, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },60: { "eventKey": "Light Cycle", "locationCode": "SpaceGrid", "eventId": 0x3f, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },61: { "eventKey": "A Blustery Rescue", "locationCode": "PigletRescue", "eventId": 0x45, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },62: { "eventKey": "Hunny Slider", "locationCode": "HunnySlider", "eventId": 0x46, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },63: { "eventKey": "Balloon Bounce", "locationCode": "BalloonBounce", "eventId": 0x47, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },64: { "eventKey": "The Expotition", "locationCode": "SpookyCave", "eventId": 0x48, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },65: { "eventKey": "The Hunny Pot", "locationCode": "StarryHill", "eventId": 0x49, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },66: { "eventKey": "Swim This Way", "locationCode": "AtlanticaOrchestra", "eventId": 0x42, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },67: { "eventKey": "Part of Your World", "locationCode": "AtlanticaGrotto", "eventId": 0x43, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },68: { "eventKey": "Under the Sea", "locationCode": "AtlanticaCourtyard", "eventId": 0x44, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },69: { "eventKey": "Ursula’s Revenge", "locationCode": "AtlanticaWrath", "eventId": 0x45, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },70: { "eventKey": "A New Day Is Dawning", "locationCode": "AtlanticaOrchestra", "eventId": 0x46, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },71: { "eventKey": "Gift Wrapping", "locationCode": "HalloweenWrapping", "eventId": 0x48, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },72: { "eventKey": "Xemnas Dragon", "locationCode": "NeverDragon", "eventId": 0x48, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },73: { "eventKey": "Magic Carpet", "locationCode": "AgrabahSand", "eventId": 0x6f, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },74: { "eventKey": "Data Luxord", "locationCode": "NeverDivide", "eventId": 0x65, "score": 5, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375966, "badgeId": "422531", "loseOnGimmick0": 1, "guestMustSurvive": 0 }, 75: { "eventKey": "Data Xemnas I", "locationCode": "NeverContortion", "eventId": 0x61, "score": 50, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375975, "badgeId": "424458", "loseOnGimmick0": 0, "guestMustSurvive": 0 },76: { "eventKey": "Data Xemnas II", "locationCode": "NeverFinal", "eventId": 0x62, "score": 100, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375976, "badgeId": "422541", "loseOnGimmick0": 0, "guestMustSurvive": 1 },77: { "eventKey": "Data Xigbar", "locationCode": "NeverHall", "eventId": 0x64, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375977, "badgeId": "422542", "loseOnGimmick0": 0, "guestMustSurvive": 0 }, 78: { "eventKey": "Data Xaldin", "locationCode": "BeastBridge", "eventId": 0x61, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375978, "badgeId": "422543", "loseOnGimmick0": 0, "guestMustSurvive": 0 }, 79: { "eventKey": "Data Vexen", "locationCode": "StationOfOblivionMansion", "eventId": 0x92, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375979, "badgeId": "422544", "loseOnGimmick0": 0, "guestMustSurvive": 0 }, 80: { "eventKey": "Data Lexaeus", "locationCode": "StationOfOblivion2", "eventId": 0x93, "score": 5, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375980, "badgeId": "422545", "loseOnGimmick0": 0, "guestMustSurvive": 0 }, 81: { "eventKey": "Data Zexion", "locationCode": "DestinyStorm", "eventId": 0x98, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375981, "badgeId": "422546", "loseOnGimmick0": 0, "guestMustSurvive": 0 }, 82: { "eventKey": "Data Saïx", "locationCode": "NeverImpasse", "eventId": 0x66, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375982, "badgeId": "422547", "loseOnGimmick0": 0, "guestMustSurvive": 0 }, 83: { "eventKey": "Data Axel", "locationCode": "BasementHallAxel", "eventId": 0xd5, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375983, "badgeId": "422548", "loseOnGimmick0": 0, "guestMustSurvive": 0 }, 84: { "eventKey": "Data Demyx", "locationCode": "CastleGate", "eventId": 0x72, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375984, "badgeId": "422549", "loseOnGimmick0": 0, "guestMustSurvive": 0 }, 85: { "eventKey": "Data Marluxia", "locationCode": "StationOfOblivion", "eventId": 0x96, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375985, "badgeId": "422550", "loseOnGimmick0": 0, "guestMustSurvive": 0 }, 86: { "eventKey": "Data Larxene", "locationCode": "StationOfOblivion2", "eventId": 0x94, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375986, "badgeId": "422551", "loseOnGimmick0": 0, "guestMustSurvive": 0 }, 87: { "eventKey": "Data Roxas", "locationCode": "NeverStation", "eventId": 0x63, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375987, "badgeId": "422552", "loseOnGimmick0": 0, "guestMustSurvive": 0 }, 88: { "eventKey": "Lingering Will", "locationCode": "GraveyardBadlands", "eventId": 0x43, "score": 10, "isBoss": 1, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 }, 89: { "eventKey": "Lingering Will 2", "locationCode": "GraveyardBadlands", "eventId": 0x49, "score": 10, "isBoss": 1, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 }, 
+2: { "eventKey": "Twilight Thorn", "locationCode": "StationOfAwakening", "eventId": 0x9d, "score": 1, "isBoss": 1, "lv1": 1, "isProper": 0, "achId": 375937, "badgeId": "422503", "loseOnGimmick0": 0, "guestMustSurvive": 0 },3: { "eventKey": "Axel", "locationCode": "BasementHallAxel", "eventId": 0x89, "score": 5, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375938, "badgeId": "422504", "loseOnGimmick0": 0, "guestMustSurvive": 0 },4: { "eventKey": "Shan-Yu", "locationCode": "PalaceGate", "eventId": 0x4b, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375939, "badgeId": "422505", "loseOnGimmick0": 1, "guestMustSurvive": 0 },5: { "eventKey": "Thresholder", "locationCode": "Undercroft", "eventId": 0x48, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 0, "achId": 375940, "badgeId": "422506", "loseOnGimmick0": 0, "guestMustSurvive": 0 },6: { "eventKey": "Dark Thorn", "locationCode": "BallroomBattle", "eventId": 0x4f, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 0, "achId": 375941, "badgeId": "422507", "loseOnGimmick0": 0, "guestMustSurvive": 0 },7: { "eventKey": "Cerberus", "locationCode": "CaveOfTheDeadEntrance", "eventId": 0x72, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375942, "badgeId": "422508", "loseOnGimmick0": 0, "guestMustSurvive": 0 },8: { "eventKey": "Olympus Pete", "locationCode": "UnderworldLock2", "eventId": 0x74, "score": 5, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375943, "badgeId": "422509", "loseOnGimmick0": 0, "guestMustSurvive": 0 },9: { "eventKey": "Timeless Pete", "locationCode": "RiverWharf", "eventId": 0x35, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375944, "badgeId": "422510", "loseOnGimmick0": 0, "guestMustSurvive": 0 },10: { "eventKey": "Hydra", "locationCode": "ColiseumGatesRuined", "eventId": 0xab, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 0, "achId": 375945, "badgeId": "422511", "loseOnGimmick0": 0, "guestMustSurvive": 0 },11: { "eventKey": "Barbossa", "locationCode": "PortHeap", "eventId": 0x3c, "score": 25, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375946, "badgeId": "422512", "loseOnGimmick0": 0, "guestMustSurvive": 1 },12: { "eventKey": "Prison Keeper", "locationCode": "HalloweenHill", "eventId": 0x34, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 0, "achId": 375947, "badgeId": "422513", "loseOnGimmick0": 0, "guestMustSurvive": 0 },13: { "eventKey": "Oogie Boogie", "locationCode": "HalloweenFactory", "eventId": 0x37, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375948, "badgeId": "422514", "loseOnGimmick0": 0, "guestMustSurvive": 0 },14: { "eventKey": "Volcano and Blizzard Lords", "locationCode": "AgrabahPalace", "eventId": 0x3b, "score": 5, "isBoss": 1, "lv1": 1, "isProper": 0, "achId": 375949, "badgeId": "422515", "loseOnGimmick0": 0, "guestMustSurvive": 0 },15: { "eventKey": "Scar", "locationCode": "PridePeakBattle", "eventId": 0x37, "score": 25, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375950, "badgeId": "422516", "loseOnGimmick0": 0, "guestMustSurvive": 0 },16: { "eventKey": "Pain and Panic Cup", "locationCode": "ColiseumTourney1", "eventId": 0xbd, "score": 10, "isBoss": 0, "lv1": 0, "isProper": 1, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },17: { "eventKey": "Monitors", "locationCode": "SpaceDataspace", "eventId": 0x36, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 1, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },18: { "eventKey": "Hostile Program", "locationCode": "SpaceIOTowerHallway", "eventId": 0x37, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 0, "achId": 375951, "badgeId": "422517", "loseOnGimmick0": 0, "guestMustSurvive": 0 },19: { "eventKey": "Demyx", "locationCode": "CastleGate", "eventId": 0x37, "score": 25, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375952, "badgeId": "422518", "loseOnGimmick0": 0, "guestMustSurvive": 0 },20: { "eventKey": "Battle of 1000 Heartless", "locationCode": "GreatMaw", "eventId": 0x42, "score": 10, "isBoss": 0, "lv1": 1, "isProper": 1, "achId": 375953, "badgeId": "422519", "loseOnGimmick0": 0, "guestMustSurvive": 0 },21: { "eventKey": "Storm Rider", "locationCode": "ImperialSquare", "eventId": 0x4f, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 0, "achId": 375954, "badgeId": "422520", "loseOnGimmick0": 0, "guestMustSurvive": 0 },22: { "eventKey": "Xaldin", "locationCode": "BeastBridge", "eventId": 0x52, "score": 25, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375955, "badgeId": "422521", "loseOnGimmick0": 0, "guestMustSurvive": 0 },23: { "eventKey": "Hades", "locationCode": "ColiseumTourneyHades", "eventId": 0xca, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375956, "badgeId": "422522", "loseOnGimmick0": 0, "guestMustSurvive": 0 },24: { "eventKey": "Grim Reaper II", "locationCode": "PortHarbor", "eventId": 0x36, "score": 5, "isBoss": 1, "lv1": 1, "isProper": 0, "achId": 375957, "badgeId": "422523", "loseOnGimmick0": 0, "guestMustSurvive": 0 },25: { "eventKey": "Experiment", "locationCode": "HalloweenPlaza", "eventId": 0x40, "score": 25, "isBoss": 1, "lv1": 1, "isProper": 0, "achId": 375958, "badgeId": "422524", "loseOnGimmick0": 0, "guestMustSurvive": 0 },26: { "eventKey": "Sandswept Ruins Escape", "locationCode": "AgrabahSand", "eventId": 0x3d, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 1, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },27: { "eventKey": "Jafar", "locationCode": "AgrabahAbove", "eventId": 0x3e, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375959, "badgeId": "422525", "loseOnGimmick0": 0, "guestMustSurvive": 0 },28: { "eventKey": "Groundshaker", "locationCode": "PrideSavannahBattle", "eventId": 0x3b, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 0, "achId": 375960, "badgeId": "422526", "loseOnGimmick0": 0, "guestMustSurvive": 0 },29: { "eventKey": "Solar Sailer", "locationCode": "SpaceSailerBattle", "eventId": 0x39, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 1, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },30: { "eventKey": "MCP", "locationCode": "SpaceCore", "eventId": 0x3b, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 0, "achId": 375961, "badgeId": "422527", "loseOnGimmick0": 0, "guestMustSurvive": 0 },31: { "eventKey": "Sephiroth", "locationCode": "DarkDepths", "eventId": 0x4b, "score": 50, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375962, "badgeId": "422528", "loseOnGimmick0": 0, "guestMustSurvive": 0 },32: { "eventKey": "Roxas", "locationCode": "NeverStation", "eventId": 0x41, "score": 5, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375963, "badgeId": "422529", "loseOnGimmick0": 0, "guestMustSurvive": 0 },33: { "eventKey": "Xigbar", "locationCode": "NeverHall", "eventId": 0x39, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375964, "badgeId": "422530", "loseOnGimmick0": 0, "guestMustSurvive": 0 },34: { "eventKey": "Luxord", "locationCode": "NeverDivide", "eventId": 0x3a, "score": 5, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375965, "badgeId": "422751", "loseOnGimmick0": 1, "guestMustSurvive": 0 }, 35: { "eventKey": "Saïx", "locationCode": "NeverImpasse", "eventId": 0x38, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375967, "badgeId": "422532", "loseOnGimmick0": 0, "guestMustSurvive": 0 },36: { "eventKey": "Xemnas I", "locationCode": "NeverContortion", "eventId": 0x3b, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375968, "badgeId": "422533", "loseOnGimmick0": 0, "guestMustSurvive": 0 },37: { "eventKey": "Xemnas Cannons", "locationCode": "NeverCannons", "eventId": 0x45, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },38: { "eventKey": "Ending Sequence", "locationCode": "DarkMargin", "eventId": 0x3a, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 1, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },39: { "eventKey": "Final Xemnas", "locationCode": "NeverFinal", "eventId": 0x4a, "score": 50, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375969, "badgeId": "422534", "loseOnGimmick0": 0, "guestMustSurvive": 1 },40: { "eventKey": "Mail Delivery", "locationCode": "StationHeights", "eventId": 0xc3, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },41: { "eventKey": "Cargo Climb", "locationCode": "StationHeights", "eventId": 0xc1, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },42: { "eventKey": "Grandstander", "locationCode": "StationHeights", "eventId": 0xc2, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },43: { "eventKey": "Poster Duty", "locationCode": "TramCommon", "eventId": 0xc9, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },44: { "eventKey": "Bumble-Buster", "locationCode": "TramCommon", "eventId": 0xc8, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },45: { "eventKey": "Junk Sweep", "locationCode": "TramCommon", "eventId": 0xc7, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },46: { "eventKey": "Struggle: Hayner", "locationCode": "Sandlot", "eventId": 0xb6, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },47: { "eventKey": "Struggle: Setzer", "locationCode": "Sandlot", "eventId": 0xb7, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },48: { "eventKey": "Struggle: Seifer", "locationCode": "Sandlot", "eventId": 0xb8, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },49: { "eventKey": "Skateboard Street Rave", "locationCode": "TramCommon", "eventId": 0xbb, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },50: { "eventKey": "Zexion’s Absent Silhouette", "locationCode": "DestinyStorm", "eventId": 0x97, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375970, "badgeId": "422535", "loseOnGimmick0": 0, "guestMustSurvive": 0 }, 51: { "eventKey": "Marluxia’s Absent Silhouette", "locationCode": "StationOfOblivion", "eventId": 0x91, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375971, "badgeId": "422536", "loseOnGimmick0": 0, "guestMustSurvive": 0 }, 52: { "eventKey": "Larxene’s Absent Silhouette", "locationCode": "StationOfOblivion2", "eventId": 0x9b, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375972, "badgeId": "422537", "loseOnGimmick0": 0, "guestMustSurvive": 0 }, 53: { "eventKey": "Lexaeus’s Absent Silhouette", "locationCode": "StationOfOblivion2", "eventId": 0x8e, "score": 5, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375973, "badgeId": "422538", "loseOnGimmick0": 0, "guestMustSurvive": 0 }, 54: { "eventKey": "Vexen’s Absent Silhouette", "locationCode": "StationOfOblivionMansion", "eventId": 0x73, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375974, "badgeId": "422539", "loseOnGimmick0": 0, "guestMustSurvive": 0 }, 55: { "eventKey": "Phil’s Training – Maniac Mode", "locationCode": "ColiseumGatesRuined2", "eventId": 0x8f, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },56: { "eventKey": "Skateboard Freestyle", "locationCode": "Borough", "eventId": 0x64, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },57: { "eventKey": "Skateboard Time Attack", "locationCode": "PortTown", "eventId": 0x58, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },58: { "eventKey": "Skateboard Sand Slider", "locationCode": "Agrabah", "eventId": 0x6e, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },59: { "eventKey": "Skateboard Workshop Rave", "locationCode": "HalloweenFactory", "eventId": 0x4b, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },60: { "eventKey": "Light Cycle", "locationCode": "SpaceGrid", "eventId": 0x3f, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },61: { "eventKey": "A Blustery Rescue", "locationCode": "PigletRescue", "eventId": 0x45, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },62: { "eventKey": "Hunny Slider", "locationCode": "HunnySlider", "eventId": 0x46, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },63: { "eventKey": "Balloon Bounce", "locationCode": "BalloonBounce", "eventId": 0x47, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },64: { "eventKey": "The Expotition", "locationCode": "SpookyCave", "eventId": 0x48, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },65: { "eventKey": "The Hunny Pot", "locationCode": "StarryHill", "eventId": 0x49, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },66: { "eventKey": "Swim This Way", "locationCode": "AtlanticaOrchestra", "eventId": 0x42, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },67: { "eventKey": "Part of Your World", "locationCode": "AtlanticaGrotto", "eventId": 0x43, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },68: { "eventKey": "Under the Sea", "locationCode": "AtlanticaCourtyard", "eventId": 0x44, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },69: { "eventKey": "Ursula’s Revenge", "locationCode": "AtlanticaWrath", "eventId": 0x45, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },70: { "eventKey": "A New Day Is Dawning", "locationCode": "AtlanticaOrchestra", "eventId": 0x46, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },71: { "eventKey": "Gift Wrapping", "locationCode": "HalloweenWrapping", "eventId": 0x48, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },72: { "eventKey": "Xemnas Dragon", "locationCode": "NeverDragon", "eventId": 0x48, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },73: { "eventKey": "Magic Carpet", "locationCode": "AgrabahSand", "eventId": 0x6f, "score": 0, "isBoss": 0, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 },74: { "eventKey": "Data Luxord", "locationCode": "NeverDivide", "eventId": 0x65, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375966, "badgeId": "422531", "loseOnGimmick0": 1, "guestMustSurvive": 0 }, 75: { "eventKey": "Data Xemnas I", "locationCode": "NeverContortion", "eventId": 0x61, "score": 50, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375975, "badgeId": "424458", "loseOnGimmick0": 0, "guestMustSurvive": 0 },76: { "eventKey": "Data Xemnas II", "locationCode": "NeverFinal", "eventId": 0x62, "score": 100, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375976, "badgeId": "422541", "loseOnGimmick0": 0, "guestMustSurvive": 1 },77: { "eventKey": "Data Xigbar", "locationCode": "NeverHall", "eventId": 0x64, "score": 50, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375977, "badgeId": "422542", "loseOnGimmick0": 0, "guestMustSurvive": 0 }, 78: { "eventKey": "Data Xaldin", "locationCode": "BeastBridge", "eventId": 0x61, "score": 50, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375978, "badgeId": "422543", "loseOnGimmick0": 0, "guestMustSurvive": 0 }, 79: { "eventKey": "Data Vexen", "locationCode": "StationOfOblivionMansion", "eventId": 0x92, "score": 50, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375979, "badgeId": "422544", "loseOnGimmick0": 0, "guestMustSurvive": 0 }, 80: { "eventKey": "Data Lexaeus", "locationCode": "StationOfOblivion2", "eventId": 0x93, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375980, "badgeId": "422545", "loseOnGimmick0": 0, "guestMustSurvive": 0 }, 81: { "eventKey": "Data Zexion", "locationCode": "DestinyStorm", "eventId": 0x98, "score": 50, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375981, "badgeId": "422546", "loseOnGimmick0": 0, "guestMustSurvive": 0 }, 82: { "eventKey": "Data Saïx", "locationCode": "NeverImpasse", "eventId": 0x66, "score": 25, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375982, "badgeId": "422547", "loseOnGimmick0": 0, "guestMustSurvive": 0 }, 83: { "eventKey": "Data Axel", "locationCode": "BasementHallAxel", "eventId": 0xd5, "score": 50, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375983, "badgeId": "422548", "loseOnGimmick0": 0, "guestMustSurvive": 0 }, 84: { "eventKey": "Data Demyx", "locationCode": "CastleGate", "eventId": 0x72, "score": 50, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375984, "badgeId": "422549", "loseOnGimmick0": 0, "guestMustSurvive": 0 }, 85: { "eventKey": "Data Marluxia", "locationCode": "StationOfOblivion", "eventId": 0x96, "score": 100, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375985, "badgeId": "422550", "loseOnGimmick0": 0, "guestMustSurvive": 0 }, 86: { "eventKey": "Data Larxene", "locationCode": "StationOfOblivion2", "eventId": 0x94, "score": 50, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375986, "badgeId": "422551", "loseOnGimmick0": 0, "guestMustSurvive": 0 }, 87: { "eventKey": "Data Roxas", "locationCode": "NeverStation", "eventId": 0x63, "score": 10, "isBoss": 1, "lv1": 1, "isProper": 1, "achId": 375987, "badgeId": "422552", "loseOnGimmick0": 0, "guestMustSurvive": 0 },88: { "eventKey": "Lingering Will", "locationCode": "GraveyardBadlands", "eventId": 0x43, "score": 100, "isBoss": 1, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 }, 89: { "eventKey": "Lingering Will 2", "locationCode": "GraveyardBadlands", "eventId": 0x49, "score": 100, "isBoss": 1, "lv1": 0, "isProper": 0, "achId": 0, "badgeId": "0", "loseOnGimmick0": 0, "guestMustSurvive": 0 }, 
 }
 
 abilities = {
@@ -410,32 +413,33 @@ function difficultyLookup() => {
     3: "Critical"
 }
 
-if (generateBonusAchievements())
-{
-    rich_presence_conditional_display(!IsLevel1(), "Achievements disabled! Sora is on Level {0}.",
-        rich_presence_value("Level", level(), "VALUE")
-    )
-
-    rich_presence_conditional_display(!IsOnCriticalMode(), "Achievements disabled! The file is being played on {0} Mode.",
-        rich_presence_lookup("Difficulty", difficulty(), difficultyLookup())
-    )
-
-    rich_presence_conditional_display(!HasLowEnoughAP(), "Achievements disabled! Sora got {0} AP Boosts, which is too many.",
-        rich_presence_value("APBoosts", apBoostsUsedOnSora(), "VALUE")
-    )
-
-    rich_presence_conditional_display(!HasFewPowerBoosts(), "Achievements disabled! Sora got {0} Power Boosts, which is too many.",
-        rich_presence_value("PowerBoosts", powerBoostsUsedOnSora(), "VALUE")
-    )
-
-    rich_presence_conditional_display(!HasFewMagicBoosts(), "Achievements disabled! Sora got {0} Magic Boosts, which is too many.",
-        rich_presence_value("MagicBoosts", magicBoostsUsedOnSora(), "VALUE")
-    )
-}
-
-rich_presence_conditional_display(!HasFewDefenseBoosts(), "Achievements disabled! Sora got {0} Defense Boosts, which is too many.",
-    rich_presence_value("DefenseBoosts", defenseBoostsUsedOnSora(), "VALUE")
+// With the advent of multiset, Rich Presence scripts are shared between subsets. Because of this, only non-missable
+// conditions will be shown in the RP.
+/*rich_presence_conditional_display(!IsLevel1(), "LV1 achievements disabled! Sora is on Level {0}.",
+    rich_presence_value("Level", level(), "VALUE")
 )
+
+rich_presence_conditional_display(!IsOnCriticalMode(), "LV1 achievements disabled! The file is being played on {0} Mode.",
+    rich_presence_lookup("Difficulty", difficulty(), difficultyLookup())
+)
+
+rich_presence_conditional_display(!HasLowEnoughAP(), "LV1 achievements disabled! Sora got {0} AP Boosts, which is too many.",
+    rich_presence_value("APBoosts", apBoostsUsedOnSora(), "VALUE")
+)
+
+rich_presence_conditional_display(!HasFewPowerBoosts(), "LV1 achievements disabled! Sora got {0} Power Boosts, which is too many.",
+    rich_presence_value("PowerBoosts", powerBoostsUsedOnSora(), "VALUE")
+)
+
+rich_presence_conditional_display(!HasFewMagicBoosts(), "LV1 achievements disabled! Sora got {0} Magic Boosts, which is too many.",
+    rich_presence_value("MagicBoosts", magicBoostsUsedOnSora(), "VALUE")
+)
+
+rich_presence_conditional_display(!HasFewDefenseBoosts(), "LV1 achievements disabled! Sora got {0} Defense Boosts, which is too many.",
+    rich_presence_value("DefenseBoosts", defenseBoostsUsedOnSora(), "VALUE")
+)*/
+
+rich_presence_conditional_display(HasFatalCrestEquipped(), "LV1 achievements disabled! Sora has Fatal Crest equipped, which is banned.")
 
 function hollowBastionIIIComplete() => bit7(0x0032d84e)
 rich_presence_conditional_display(!IsOnTitleScreen() && hollowBastionIIIComplete() == 1 && IsInWorld("Hollow Bastion"), "Level {0}, {1} Mode | {2}{3} | Play time: {4}",
@@ -540,12 +544,12 @@ function AnyItemWasJustUsed()
     return trigger
 }
 
-xachievement(title = "Doing Everything I Can", description = "Perform all three different aerial skateboard tricks before touching the ground.", points = 1,
+achievement(title = "Doing Everything I Can", description = "Perform all three different aerial skateboard tricks before touching the ground.", points = 1,
     trigger = IsActiveInTheField() && tally(3, [ DidMethodGrab(), Did360DegreeSpin(), DidAirWalk() ])
         && never(LandedWithSkateboard()) && never(JustDidGrind()) && never(IdleWithSkateboard())
 )
 
-xachievement(title = "We Tech Those [m]", description = "Finish off the Twilight Thorn with the Break Raid reaction command.", points = 10,
+xachievement(title = "We Tech Those", description = "Finish off the Twilight Thorn with the Break Raid reaction command.", points = 10, type = "missable",
     trigger = GetCheckpointForRegisteredEvent("Twilight Thorn")
         // Note that IDs used may be used elsewhere in the game for different purposes. However, this ID is used in this particular area for this purpose and not for anything else.
         && trigger_when(fieldActionId() == 0x102 && BonusObtained())
@@ -565,8 +569,8 @@ function UsedItem(itemIndex)
     return trigger
 }
 
-xachievement(title = "Third-Degree Burns [m]", description = "Defeat Axel in the old mansion basement without using items or reaction commands (Proud Mode or higher; Level 4 or below).",
-    points = 10, id = 356847, badge = "402041",
+xachievement(title = "Third-Degree Burns", description = "Defeat Axel in the old mansion basement without using items or reaction commands (Proud Mode or higher; Level 4 or below).",
+    points = 10, type = "missable", id = 356847, badge = "402041",
     trigger = GetCheckpointForRegisteredEvent("Axel", when = level() <= 4 && IsAtLeastOnDifficulty("Proud"))
         && trigger_when(BonusObtained())
         && never(AnyItemWasJustUsed())
@@ -575,7 +579,7 @@ xachievement(title = "Third-Degree Burns [m]", description = "Defeat Axel in the
 )
 
 function prologueComplete() => bit4(0x32d812)
-xachievement(title = "Summer Sets", description = "Complete the prologue.", points = 3,
+xachievement(title = "Summer Sets", description = "Complete the prologue.", points = 3, type = "progression",
     trigger = WasBitflagSetInGame(prologueComplete())
 )
 
@@ -587,19 +591,19 @@ xachievement(title = "You're Already Dead", description = "Defeat a Samurai Nobo
 )
 
 function redMeteorId() => 0x8e
-xachievement(title = "Bursting in Air [m]", description = "Finish off Shan-Yu with the Red Meteor Limit finisher (Proud Mode or higher; Level 10 or below; no rescues).", points = 10,
+xachievement(title = "Bursting in Air", description = "Finish off Shan-Yu with the Red Meteor Limit finisher (Proud Mode or higher; Level 10 or below; no rescues).", points = 10, type = "missable",
     trigger = GetCheckpointForRegisteredEvent("Shan-Yu", when = level() <= 10 && IsAtLeastOnDifficulty("Proud"))
         && trigger_when(reactionCommandId() == redMeteorId() && BonusObtained())
 )
 
 function landOfDragonsFirstVisitComplete() => bit2(0x32d8c2)
-xachievement(title = "Unquestionable Honor", description = "Complete the first visit to the Land of Dragons.", points = 3,
+xachievement(title = "Unquestionable Honor", description = "Complete the first visit to the Land of Dragons.", points = 3, type = "progression",
     trigger = WasBitflagSetInGame(landOfDragonsFirstVisitComplete()) && IsInLocation("WorldMap")
 )
 
 function currentForm() => byte(0x32f054)
 function JustEnteredValorForm() => currentForm() == 1 && Delta(currentForm()) != 1
-xachievement(title = "Pure of Mind [m]", description = "Defeat the Thresholder and Possessor without using items or Valor Form (Proud Mode or higher; Level 13 or below; no rescues).", points = 5,
+xachievement(title = "Pure of Mind", description = "Defeat the Thresholder and Possessor without using items or Valor Form (Proud Mode or higher; Level 13 or below; no rescues).", points = 5, type = "missable",
     id = 356852, badge = "402046",
     trigger = GetCheckpointForRegisteredEvent("Thresholder", when = level() <= 13 && IsAtLeastOnDifficulty("Proud"))
         && trigger_when(BonusObtained())
@@ -608,14 +612,14 @@ xachievement(title = "Pure of Mind [m]", description = "Defeat the Thresholder a
 
 function limitPointer() => dword(0x1d48cb0)
 function LimitIsBeingUsed() => limitPointer() != 0
-xachievement(title = "Silence Is Golden [m]", description = "Defeat the Dark Thorn without using Limits (Proud Mode or higher; Level 16 or below; no rescues).", points = 25,
+xachievement(title = "Silence Is Golden", description = "Defeat the Dark Thorn without using Limits (Proud Mode or higher; Level 16 or below; no rescues).", points = 25, type = "missable",
     trigger = GetCheckpointForRegisteredEvent("Dark Thorn", when = level() <= 16 && IsAtLeastOnDifficulty("Proud"))
         && trigger_when(BonusObtained())
         && never(LimitIsBeingUsed())
 )
 
 function beastCastleFirstVisitComplete() => bit7(0x32d861)
-xachievement(title = "Tending the Garden", description = "Complete the first visit to Beast's Castle.", points = 3,
+xachievement(title = "Tending the Garden", description = "Complete the first visit to Beast's Castle.", points = 3, type = "progression",
     trigger = WasBitflagSetInGame(beastCastleFirstVisitComplete()) && IsInLocation("WorldMap")
 )
 
@@ -629,9 +633,9 @@ function EscapeFromHadesTimeLimitReached() => repeated(hadesEscapeTimeLimit() * 
 function EscapedFromHades() => trigger_when(Delta(eventId()) == hadesEscapeEventId() && eventId() == escapedFromHadesEventId())
 function hadesEscapeBitflag() => bit3(0x32d889)
 function HadesEscapeBitflagFlipped() => Delta(hadesEscapeBitflag()) != hadesEscapeBitflag()
-xachievement(title = "Tight Deadline [m]", description = "Escape from the Valley of the Dead with Auron within " + SecondsToFormat(hadesEscapeTimeLimit())
+xachievement(title = "Tight Deadline", description = "Escape from the Valley of the Dead with Auron within " + SecondsToFormat(hadesEscapeTimeLimit())
     + " (Proud Mode or higher; Level 18 or below).",
-    points = 5,
+    points = 5, type = "missable",
     trigger = BattleCheckpointReached(location = "ValleyOfTheDead", eventId = 0x6f, when = level() <= 18 && IsAtLeastOnDifficulty("Proud"),
         overrideNever = true,
         neverOverride = never(!IsActiveInTheField() && unless(HadesEscapeBitflagFlipped())) && never(!IsInLocation("ValleyOfTheDead") && unless(HadesEscapeBitflagFlipped())) && never(IsDead()))
@@ -649,7 +653,7 @@ xleaderboard(title = "Tight Deadline", description = "Escape from the Valley of 
     id = 77689
 )
 
-xachievement(title = "Way of the Pacifist [m]", description = "Defeat Cerberus without using Bushido (Proud Mode or higher; Level 18 or below; no rescues).", points = 5,
+xachievement(title = "Way of the Pacifist", description = "Defeat Cerberus without using Bushido (Proud Mode or higher; Level 18 or below; no rescues).", points = 5, type = "missable",
     trigger = GetCheckpointForRegisteredEvent("Cerberus", when = level() <= 18 && IsAtLeastOnDifficulty("Proud"))
         && trigger_when(BonusObtained())
         && never(LimitIsBeingUsed())
@@ -659,7 +663,7 @@ function SecondsToFrames(seconds) => seconds * 60
 function timeRemaining() => dword(0x349df8)
 function breakneckBreakdanceTimeLimit() => 50
 function demyxITimeLimit() => 80
-xachievement(title = "Breakneck Breakdance [m]", description = "Defeat 100 of Demyx's water forms within " + breakneckBreakdanceTimeLimit() + " seconds.", points = 5,
+xachievement(title = "Breakneck Breakdance", description = "Defeat 100 of Demyx's water forms within " + breakneckBreakdanceTimeLimit() + " seconds.", points = 5, type = "missable",
     id = 356857, badge = "402051",
     trigger = BattleCheckpointReached(location = "UnderworldCavernsAtrium", eventId = 0x7b)
         && trigger_when(BonusObtained())
@@ -668,29 +672,29 @@ xachievement(title = "Breakneck Breakdance [m]", description = "Defeat 100 of De
 
 function petePinballTimeLimit() => 40
 function peteHerculesOverallTimeLimit() => 90
-xachievement(title = "Skill Shot [m]", description = "Help Hercules defeat Pete at the Lock within " + petePinballTimeLimit() + " seconds (Proud Mode or higher; Level 18 or below; no rescues).",
-    points = 5,
+xachievement(title = "Skill Shot", description = "Help Hercules defeat Pete at the Lock within " + petePinballTimeLimit() + " seconds (Proud Mode or higher; Level 18 or below; no rescues).",
+    points = 5, type = "missable",
     trigger = GetCheckpointForRegisteredEvent("Olympus Pete", when = level() <= 18 && IsAtLeastOnDifficulty("Proud"))
         && trigger_when(BonusObtained())
         && never(timeRemaining() < SecondsToFrames(peteHerculesOverallTimeLimit() - petePinballTimeLimit()))
 )
 
-xachievement(title = "Aerophobia [m]", description = "Defeat the Hydra without using the Pegasus Run reaction command (Proud Mode or higher; Level 18 or below; no rescues).",
-    points = 5,
+xachievement(title = "Aerophobia", description = "Defeat the Hydra without using the Pegasus Run reaction command (Proud Mode or higher; Level 18 or below; no rescues).",
+    points = 5, type = "missable",
     trigger = GetCheckpointForRegisteredEvent("Hydra", when = level() <= 18 && IsAtLeastOnDifficulty("Proud"))
         && trigger_when(BonusObtained())
         && never(reactionCommandId() == 0x14f)
 )
 
 function olympusColiseumFirstVisitComplete() => bit2(0x32d884)
-xachievement(title = "Strength of Guilt", description = "Complete the first visit to Olympus Coliseum.", points = 3,
+xachievement(title = "Strength of Guilt", description = "Complete the first visit to Olympus Coliseum.", points = 3, type = "progression",
     trigger = WasBitflagSetInGame(olympusColiseumFirstVisitComplete()) && IsInLocation("WorldMap")
 )
 
 function faithLimit() => 3
-xachievement(title = "O Ye of Little Faith [m]", description = "Escort Queen Minnie through the audience chamber without using the Faith reaction command more than " + faithLimit() + " times "
+xachievement(title = "O Ye of Little Faith", description = "Escort Queen Minnie through the audience chamber without using the Faith reaction command more than " + faithLimit() + " times "
     + "(Proud Mode or higher; Level 20 or below).",
-    points = 5,
+    points = 5, type = "missable",
     trigger = BattleCheckpointReached(location = "CastleAudienceChamber", eventId = 0x33, when = level() <= 20 && IsAtLeastOnDifficulty("Proud"))
         && trigger_when(BonusObtained())
         && never(repeated(faithLimit() + 1, reactionCommandId() == 0x17d && Delta(reactionCommandId()) == 0))
@@ -698,15 +702,15 @@ xachievement(title = "O Ye of Little Faith [m]", description = "Escort Queen Min
         
 function healBlockerLimit() => 50
 function peteEnemySlotHP() => dword(0x1c6bdb0)
-xachievement(title = "Heal Blocker [m]", description = "Defeat Pete for the second time in Timeless River without letting him restore more than " + healBlockerLimit()
-    + " HP (Proud Mode or higher; Level 21 or below).", points = 5,
+xachievement(title = "Heal Blocker", description = "Defeat Pete for the second time in Timeless River without letting him restore more than " + healBlockerLimit()
+    + " HP (Proud Mode or higher; Level 21 or below).", points = 5, type = "missable",
     trigger = GetCheckpointForRegisteredEvent("Timeless Pete", when = level() <= 21 && IsAtLeastOnDifficulty("Proud"))
         && trigger_when(BonusObtained())
         && never(repeated(healBlockerLimit() + 1, Delta(peteEnemySlotHP()) < peteEnemySlotHP()))
 )
 
 function disneyCastleComplete() => bit2(0x32d942)
-xachievement(title = "Historic Preservation", description = "Complete Disney Castle.", points = 3,
+xachievement(title = "Historic Preservation", description = "Complete Disney Castle.", points = 3, type = "progression",
     trigger = WasBitflagSetInGame(disneyCastleComplete()) && IsInLocation("WorldMap")
 )
 
@@ -746,9 +750,9 @@ function HasAbilityWithinGivenRangeEquipped(range)
 
 function exp() => dword(0x32f210)
 function IsInAntiForm() => currentForm() == 6
-xachievement(title = "Pacifism [m]", description = "Survive the one-minute pirate attack at the Isla de Muerta without defeating any enemies, without items, and without entering Antiform"
+xachievement(title = "Pacifism", description = "Survive the one-minute pirate attack at the Isla de Muerta without defeating any enemies, without items, and without entering Antiform"
     + " (Proud Mode or higher; Level 23 or below; No Experience must not be equipped).",
-    points = 5, id = 356866, badge = "402060",
+    points = 5, type = "missable", id = 356866, badge = "402060",
     trigger = BattleCheckpointReached(location = "PortCaveMouth", eventId = 0x3b, when = level() <= 23 && IsAtLeastOnDifficulty("Proud"))
         && trigger_when(timeRemaining() <= 0 && Delta(timeRemaining()) > 0)
         && never(Delta(exp()) < exp())
@@ -757,7 +761,7 @@ xachievement(title = "Pacifism [m]", description = "Survive the one-minute pirat
         && never(IsInAntiForm())
 )
 
-xachievement(title = "Sticky Fingers [m]", description = "Protect the cursed medallion from the pirates without it getting stolen (Proud Mode or higher; Level 23 or below).", points = 10,
+xachievement(title = "Sticky Fingers", description = "Protect the cursed medallion from the pirates without it getting stolen (Proud Mode or higher; Level 23 or below).", points = 10, type = "missable",
     trigger = BattleCheckpointReached(location = "PortInterceptorDualBattle", eventId = 0x3a, when = level() <= 23 && IsAtLeastOnDifficulty("Proud"))
         && trigger_when(BonusObtained())
         && never(timeRemaining() < Delta(timeRemaining()))
@@ -800,20 +804,20 @@ function UsedAnyMagic()
 }
 
 // Drive Forms, especially Wisdom Form, are still allowed and can be used to projectile camp. Afterwards, liberal use of reaction commands can help turn the tides.
-xachievement(title = "Swashbuckler [m]", description = "Defeat Barbossa without using magic (Proud Mode or higher; Level 23 or below).", points = 25,
+xachievement(title = "Swashbuckler", description = "Defeat Barbossa without using magic (Proud Mode or higher; Level 23 or below).", points = 25, type = "missable",
     trigger = GetCheckpointForRegisteredEvent("Barbossa", when = level() <= 23 && IsAtLeastOnDifficulty("Proud"))
         && trigger_when(BonusObtained())
         && never(UsedAnyMagic())
 )
 
 function portRoyalIComplete() => bit5(0x32d9c9)
-xachievement(title = "A Curse Lifted", description = "Complete the first visit to Port Royal.", points = 3,
+xachievement(title = "A Curse Lifted", description = "Complete the first visit to Port Royal.", points = 3, type = "progression",
     trigger = WasBitflagSetInGame(portRoyalIComplete()) && IsInLocation("WorldMap")
 )
 
 function prisonKeeperTimeLimit() => 123
 function PrisonKeeperTimeLimitReached() => repeated(prisonKeeperTimeLimit() * 60, FrameAdvanced())
-xachievement(title = "Escape Artist [m]", description = "Defeat the Prison Keeper within " + SecondsToFormat(prisonKeeperTimeLimit()) + " (Proud Mode or higher; Level 24 or below).", points = 10,
+xachievement(title = "Escape Artist", description = "Defeat the Prison Keeper within " + SecondsToFormat(prisonKeeperTimeLimit()) + " (Proud Mode or higher; Level 24 or below).", points = 10, type = "missable",
     trigger = GetCheckpointForRegisteredEvent("Prison Keeper", when = level() <= 24 && IsAtLeastOnDifficulty("Proud"))
         && never(PrisonKeeperTimeLimitReached())
         && trigger_when(BonusObtained())
@@ -828,7 +832,7 @@ xleaderboard(title = "Escape Artist", description = "Defeat the Prison Keeper as
 )
 
 function currentDrivePoints() => byte(0x1c6c901)
-xachievement(title = "Sandbagging Clause [m]", description = "Defeat Oogie Boogie without using items or Drive Points (Proud Mode or higher; Level 24 or below).", points = 10,
+xachievement(title = "Sandbagging Clause", description = "Defeat Oogie Boogie without using items or Drive Points (Proud Mode or higher; Level 24 or below).", points = 10, type = "missable",
     trigger = GetCheckpointForRegisteredEvent("Oogie Boogie", when = level() <= 24 && IsAtLeastOnDifficulty("Proud"))
         && never(AnyItemWasJustUsed())
         && never(Delta(currentDrivePoints()) > currentDrivePoints())
@@ -836,7 +840,7 @@ xachievement(title = "Sandbagging Clause [m]", description = "Defeat Oogie Boogi
 )
 
 function halloweenTownIComplete() => bit4(0x32d986)
-xachievement(title = "A Day in One's Shoes", description = "Complete the first visit to Halloween Town.", points = 3,
+xachievement(title = "A Day in One's Shoes", description = "Complete the first visit to Halloween Town.", points = 3, type = "progression",
     trigger = WasBitflagSetInGame(halloweenTownIComplete()) && IsInLocation("WorldMap")
 )
 
@@ -847,8 +851,8 @@ function TimerAdvanced() => Delta(timeRemaining()) > timeRemaining()
 function SpeedfallerCheckpointReached() => BattleCheckpointReached(location = "AgrabahCaveChasm", eventId = 0x4f, when = level() <= 25 && IsAtLeastOnDifficulty("Proud"))
         || BattleCheckpointReached(location = "AgrabahCaveChasm", eventId = 0x50, when = level() <= 25 && IsAtLeastOnDifficulty("Proud"))
 function SpeedfallerTriggered() => TimedEventEnded() && TimerAdvanced()
-xachievement(title = "Speedfaller [m]", description = "Complete the Chasm of Challenges in " + SecondsToFormat(chasmTimeLimit()) + " (Proud Mode or higher; Level 25 or below; no Limits).",
-    points = 5, id = 356873, badge = "402067",
+xachievement(title = "Speedfaller", description = "Complete the Chasm of Challenges in " + SecondsToFormat(chasmTimeLimit()) + " (Proud Mode or higher; Level 25 or below; no Limits).",
+    points = 5, type = "missable", id = 356873, badge = "402067",
     trigger = SpeedfallerCheckpointReached()
         && never(timeRemaining() < SecondsToFrames(120 - chasmTimeLimit()) && TimerAdvanced())
         && trigger_when(SpeedfallerTriggered())
@@ -873,16 +877,16 @@ function JustEnteredMasterForm() => currentForm() == 4 && Delta(currentForm()) !
 function JustEnteredFinalForm() => currentForm() == 5 && Delta(currentForm()) != 5
 function JustEnteredAntiForm() => currentForm() == 6 && Delta(currentForm()) != 6
 function JustUsedDriveForm() => JustEnteredValorForm() && JustEnteredWisdomForm() && JustEnteredMasterForm() && JustEnteredLimitForm() && JustEnteredFinalForm() && JustEnteredAntiForm()
-xachievement(title = "Solo Heist [m]", description = "Defeat the Heartless ambush in the Cave of Wonders Treasure Room without using Drive Points or Limits (Proud Mode or higher; Level 25 or below).",
-    points = 25,
+xachievement(title = "Solo Heist", description = "Defeat the Heartless ambush in the Cave of Wonders Treasure Room without using Drive Points or Limits (Proud Mode or higher; Level 25 or below).",
+    points = 25, type = "missable",
     trigger = BattleCheckpointReached(location = "AgrabahCaveTreasure", eventId = 0x3a, when = level() <= 25 && IsAtLeastOnDifficulty("Proud"))
         && never(LimitIsBeingUsed())
         && never(Delta(currentDrivePoints()) > currentDrivePoints())
         && trigger_when(BonusObtained())
 )
 
-xachievement(title = "Too Hot Inside, Too Cold Outside [m]", description = "Defeat the Volcano and Blizzard Lords without using MP or the Firagun or Blizzagun reaction commands "
-    + "(Proud Mode or higher; Level 25 or below).", points = 5, id = 356875, badge = "402069",
+xachievement(title = "Too Hot Inside, Too Cold Outside", description = "Defeat the Volcano and Blizzard Lords without using MP or the Firagun or Blizzagun reaction commands "
+    + "(Proud Mode or higher; Level 25 or below).", points = 5, type = "missable", id = 356875, badge = "402069",
     trigger = GetCheckpointForRegisteredEvent("Volcano and Blizzard Lords", when = level() <= 25 && IsAtLeastOnDifficulty("Proud"))
         && never(UsedAnyMagic())
         // Checking the field action ID is needed because the reaction command ID doesn't actually update until after the second part of the combo is active.
@@ -893,12 +897,12 @@ xachievement(title = "Too Hot Inside, Too Cold Outside [m]", description = "Defe
 )
 
 function agrabahIComplete() => bit4(0x32d8a3)
-xachievement(title = "Forever Sealed?", description = "Complete the first visit to Agrabah.", points = 3,
+xachievement(title = "Forever Sealed?", description = "Complete the first visit to Agrabah.", points = 3, type = "progression",
     trigger = WasBitflagSetInGame(agrabahIComplete())
 )
 
-xachievement(title = "One-Trick Lion [m]", description = "Protect Timon and Pumbaa using only one type of non-Cure magic spell and no items (Proud Mode or higher; Level 27 or below).",
-    points = 5,
+xachievement(title = "One-Trick Lion", description = "Protect Timon and Pumbaa using only one type of non-Cure magic spell and no items (Proud Mode or higher; Level 27 or below).",
+    points = 5, type = "missable",
     trigger = BattleCheckpointReached(location = "PrideDen", eventId = 0x33, when = level() <= 27 && IsAtLeastOnDifficulty("Proud"))
         && trigger_when(BonusObtained())
         && never(JustUsedCure())
@@ -908,27 +912,27 @@ xachievement(title = "One-Trick Lion [m]", description = "Protect Timon and Pumb
 )
 
 // This fight sucks, and no number of challenges will make this any more fun or less frustrating, so I'm throwing players a bone here.
-xachievement(title = "Dull Claws [m]", description = "Defeat Scar on Proud Mode or higher at Level 27 or below.", points = 10,
+xachievement(title = "Dull Claws", description = "Defeat Scar on Proud Mode or higher at Level 27 or below.", points = 10, type = "missable",
     trigger = GetCheckpointForRegisteredEvent("Scar", when = level() <= 27 && IsAtLeastOnDifficulty("Proud"))
         && trigger_when(BonusObtained())
 )
 
 function prideLandsIComplete() => bit5(0x32d905)
-xachievement(title = "Return of the King", description = "Complete the first visit to the Pride Lands.", points = 3,
+xachievement(title = "Return of the King", description = "Complete the first visit to the Pride Lands.", points = 3, type = "progression",
     trigger = WasBitflagSetInGame(prideLandsIComplete())
 )
 
 function forkBomberTimeLimit() => 60
 function ForkBomberCheckpointReached() => GetCheckpointForRegisteredEvent("Monitors", when = level() <= 29 && IsAtLeastOnDifficulty("Proud"))
-xachievement(title = "Fork Bomber [m]", description = "Freeze all the security monitors in Space Paranoids within " + forkBomberTimeLimit() + " seconds (Proud Mode or higher; Level 29 or below).",
-    points = 10,
+xachievement(title = "Fork Bomber", description = "Freeze all the security monitors in Space Paranoids within " + forkBomberTimeLimit() + " seconds (Proud Mode or higher; Level 29 or below).",
+    points = 10, type = "missable",
     trigger = ForkBomberCheckpointReached()
         && never(timeRemaining() < SecondsToFrames(120 - forkBomberTimeLimit()) && TimerAdvanced())
         && trigger_when(BonusObtained())
 )
 
-xachievement(title = "Resource Hog [m]", description = "Defeat the Hostile Program without using the Freeze reaction command more than once (Proud Mode or higher; Level 29 or below).",
-    points = 10,
+xachievement(title = "Resource Hog", description = "Defeat the Hostile Program without using the Freeze reaction command more than once (Proud Mode or higher; Level 29 or below).",
+    points = 10, type = "missable",
     trigger = GetCheckpointForRegisteredEvent("Hostile Program", when = level() <= 29 && IsAtLeastOnDifficulty("Proud"))
         && never(repeated(2, reactionCommandId() == 0x267 && Delta(reactionCommandId()) == 0))
         && trigger_when(BonusObtained())
@@ -957,14 +961,14 @@ function BaseSoraHasAnyGivenAbilityEquipped(subset)
 }
 
 growthAbilities = GetAbilitiesByCallback(ability => ability["type"] == "Growth")
-xachievement(title = "Two Left Feet [m]", description = "Defeat Demyx without any Growth Abilities equipped (Proud Mode or higher; Level 31 or below).", points = 25,
+xachievement(title = "Two Left Feet", description = "Defeat Demyx without any Growth Abilities equipped (Proud Mode or higher; Level 31 or below).", points = 25, type = "missable",
     trigger = GetCheckpointForRegisteredEvent("Demyx", when = level() <= 31 && IsAtLeastOnDifficulty("Proud"))
         && never(BaseSoraHasAnyGivenAbilityEquipped(growthAbilities))
         && trigger_when(BonusObtained())
 )
 
 function mpChargeTimeRemaining() => float(0x01c6c90c)
-xachievement(title = "Vampiricism [m]", description = "Survive the Battle of 1000 Heartless without ever using items or entering MP Charge (Proud Mode or higher; Level 32 or below).", points = 10,
+xachievement(title = "Vampiricism", description = "Survive the Battle of 1000 Heartless without ever using items or entering MP Charge (Proud Mode or higher; Level 32 or below).", points = 10, type = "missable",
     trigger = GetCheckpointForRegisteredEvent("Battle of 1000 Heartless", when = level() <= 32 && IsAtLeastOnDifficulty("Proud"))
         && never(Delta(mpChargeTimeRemaining()) == 0.0 && mpChargeTimeRemaining() > 0.0)
         && never(AnyItemWasJustUsed())
@@ -972,26 +976,26 @@ xachievement(title = "Vampiricism [m]", description = "Survive the Battle of 100
 )
 
 function hollowBastionIIComplete() => bit6(0x0032d84e)
-xachievement(title = "Three Pawns", description = "Complete the second visit to Hollow Bastion.", points = 3,
+xachievement(title = "Three Pawns", description = "Complete the second visit to Hollow Bastion.", points = 3, type = "progression",
     trigger = WasBitflagSetInGame(hollowBastionIIComplete())
 )
 
 function IsInWisdomForm() => currentForm() == 2
-xachievement(title = "Spellblade [m]", description = "Defeat the Storm Rider while Wisdom Form or Antiform is active (Proud Mode or higher; Level 34 or below).", points = 10,
+xachievement(title = "Spellblade", description = "Defeat the Storm Rider while Wisdom Form or Antiform is active (Proud Mode or higher; Level 34 or below).", points = 10, type = "missable",
     trigger = GetCheckpointForRegisteredEvent("Storm Rider", when = level() <= 34 && IsAtLeastOnDifficulty("Proud"))
         && trigger_when(BonusObtained())
         && trigger_when(IsInWisdomForm() || IsInAntiForm())
 )
 
 function landOfDragonsIIComplete() => bit7(0x0032d8c1)
-xachievement(title = "Hand Clenched in Hand", description = "Complete the second visit to the Land of Dragons.", points = 3,
+xachievement(title = "Hand Clenched in Hand", description = "Complete the second visit to the Land of Dragons.", points = 3, type = "progression",
     trigger = WasBitflagSetInGame(landOfDragonsIIComplete())
 )
 
 function numberOfJumpsStored() => byte(0x01c5fdf8)
 function StoredAJump() => Delta(numberOfJumpsStored()) + 1 == numberOfJumpsStored()
 function jumpLimit() => 10
-xachievement(title = "Truancy [m]", description = "Defeat Xaldin without charging up more than " + jumpLimit() + " Jump commands (Proud Mode or higher; Level 37 or below; no rescues).", points = 50,
+xachievement(title = "Truancy", description = "Defeat Xaldin without charging up more than " + jumpLimit() + " Jump commands (Proud Mode or higher; Level 37 or below; no rescues).", points = 50, type = "missable",
     trigger = GetCheckpointForRegisteredEvent("Xaldin", when = level() <= 37 && IsAtLeastOnDifficulty("Proud"))
         && trigger_when(BonusObtained())
         && never(repeated(jumpLimit() + 1, StoredAJump()))
@@ -1003,7 +1007,7 @@ xachievement(title = "Blooming Love", description = "Complete the second visit t
     trigger = WasBitflagSetInGame(beastCastleIIComplete())
 )
 
-xachievement(title = "Short of Godhood [m]", description = "Defeat Hades without using Aura Sphere or Aura Guard (Proud Mode or higher; Level 38 or below).", points = 5,
+xachievement(title = "Short of Godhood", description = "Defeat Hades without using Aura Sphere or Aura Guard (Proud Mode or higher; Level 38 or below).", points = 5, type = "missable",
     trigger = GetCheckpointForRegisteredEvent("Hades", when = level() <= 38 && IsAtLeastOnDifficulty("Proud"))
         && trigger_when(BonusObtained())
         && never(reactionCommandId() == 0x13b) // Aura Guard
@@ -1011,7 +1015,7 @@ xachievement(title = "Short of Godhood [m]", description = "Defeat Hades without
 )
 
 function olympusColiseumIIComplete() => bit6(0x0032d884)
-xachievement(title = "Phil's Boys", description = "Complete the second visit to Olympus Coliseum.", points = 3,
+xachievement(title = "Phil's Boys", description = "Complete the second visit to Olympus Coliseum.", points = 3, type = "progression",
     trigger = WasBitflagSetInGame(olympusColiseumIIComplete()) && IsInLocation("WorldMap")
 )
 
@@ -1021,8 +1025,8 @@ function SoraIsHoldingAMedallion() => medallionsBeingHeld() > 0
 function toxicGreedTimeLimit() => 90
 function FrameAdvancedWhileHoldingMedallion() => FrameAdvanced() && SoraIsHoldingAMedallion()
 
-xachievement(title = "Creeping Curse [m]", description = "Defeat the Grim Reaper before spending a total of " + SecondsToFormat(toxicGreedTimeLimit()) + " holding a medallion "
-    + "(Proud Mode or higher; Level 40 or below).", points = 10,
+xachievement(title = "Creeping Curse", description = "Defeat the Grim Reaper before spending a total of " + SecondsToFormat(toxicGreedTimeLimit()) + " holding a medallion "
+    + "(Proud Mode or higher; Level 40 or below).", points = 10, type = "missable",
     trigger = ToxicGreedCheckpointReached()
         && trigger_when(BonusObtained())
         && never(repeated(SecondsToFrames(toxicGreedTimeLimit()), FrameAdvancedWhileHoldingMedallion()))
@@ -1038,43 +1042,43 @@ xleaderboard(title = "Creeping Curse", description = "Defeat the Grim Reaper whi
 )
 
 function portRoyalIIComplete() => bit0(0x0032d9ca)
-xachievement(title = "As Free as the Winds", description = "Complete the second visit to Port Royal.", points = 3,
+xachievement(title = "As Free as the Winds", description = "Complete the second visit to Port Royal.", points = 3, type = "progression",
     trigger = WasBitflagSetInGame(portRoyalIIComplete()) && IsInLocation("WorldMap")
 )
 
 function currentSummon() => byte(0x0032f055)
 function JustUsedAnySummon() => Delta(currentSummon()) == 0 && currentSummon() != 0
-xachievement(title = "Out of Harm's Way [m]", description = "Defeat the Experiment without using Summons (Proud Mode or higher; Level 41 or below).",
-    points = 10,
+xachievement(title = "Out of Harm's Way", description = "Defeat the Experiment without using Summons (Proud Mode or higher; Level 41 or below).",
+    points = 10, type = "missable",
     trigger = GetCheckpointForRegisteredEvent("Experiment", when = level() <= 41 && IsAtLeastOnDifficulty("Proud"))
         && trigger_when(BonusObtained())
         && never(JustUsedAnySummon())
 )
 
 function halloweenTownIIComplete() => bit7(0x0032d986)
-xachievement(title = "Presence Is the Best Gift", description = "Complete the second visit to Halloween Town.", points = 3,
+xachievement(title = "Presence Is the Best Gift", description = "Complete the second visit to Halloween Town.", points = 3, type = "progression",
     trigger = WasBitflagSetInGame(halloweenTownIIComplete()) && IsInLocation("WorldMap")
 )
 
 function IsAttackingOnCarpet() => fieldActionId() == 0x97 || fieldActionId() == 0x98 || fieldActionId() == 0x9b
-xachievement(title = "Merciful Escapist [m]", description = "Escape from the Sandswept Ruins without attacking once (Proud Mode or higher; Level 42 or below).", points = 5,
+xachievement(title = "Merciful Escapist", description = "Escape from the Sandswept Ruins without attacking once (Proud Mode or higher; Level 42 or below).", points = 5, type = "missable",
     trigger = GetCheckpointForRegisteredEvent("Sandswept Ruins Escape", when = level() <= 42 && IsAtLeastOnDifficulty("Proud"))
         && trigger_when(TimedEventEnded())
         && never(IsAttackingOnCarpet())
 )
 
-xachievement(title = "Fragile Rotor [m]", description = "Defeat Jafar without using the Spin Burst reaction command more than twice (Proud Mode or higher; Level 42 or below).", points = 10,
+xachievement(title = "Fragile Rotor", description = "Defeat Jafar without using the Spin Burst reaction command more than twice (Proud Mode or higher; Level 42 or below).", points = 10, type = "missable",
     trigger = GetCheckpointForRegisteredEvent("Jafar", when = level() <= 42 && IsAtLeastOnDifficulty("Proud"))
         && trigger_when(BonusObtained())
         && never(repeated(3, reactionCommandId() == 0x281 && Delta(reactionCommandId()) == 0))
 )
 
 function agrabahIIComplete() => bit0(0x0032d8a4)
-xachievement(title = "Measure of a Friend", description = "Complete the second visit to Agrabah.", points = 3,
+xachievement(title = "Measure of a Friend", description = "Complete the second visit to Agrabah.", points = 3, type = "progression",
     trigger = WasBitflagSetInGame(agrabahIIComplete()) && IsInLocation("WorldMap")
 )
 
-xachievement(title = "Drills Are Not a Weapon [m]", description = "Defeat the Groundshaker without spamming Aerial Impulse (Proud Mode or higher; Level 43 or below).", points = 10,
+xachievement(title = "Drills Are Not a Weapon", description = "Defeat the Groundshaker without spamming Aerial Impulse (Proud Mode or higher; Level 43 or below).", points = 10, type = "missable",
     trigger = GetCheckpointForRegisteredEvent("Groundshaker", when = level() <= 43 && IsAtLeastOnDifficulty("Proud"))
         && trigger_when(BonusObtained())
         // 80 frames allows for a player to use Aerial Impulse two times in succession for the maximum duration without triggering a reset.
@@ -1088,16 +1092,16 @@ xachievement(title = "No Rest for the Weary", description = "Complete the second
 )
 
 function weightLimit() => float(0x01d48fa4)
-xachievement(title = "All Hands on Deck! [m]", description = "Successfully repel the enemies from the solar sailer without it reaching 66% of its weight limit (Proud Mode or higher; Level 44 or below).",
-    points = 10,
+xachievement(title = "All Hands on Deck!", description = "Successfully repel the enemies from the solar sailer without it reaching 66% of its weight limit (Proud Mode or higher; Level 44 or below).",
+    points = 10, type = "missable",
     trigger = GetCheckpointForRegisteredEvent("Solar Sailer", when = level() <= 44 && IsAtLeastOnDifficulty("Proud"))
         && trigger_when(BonusObtained())
         && never(weightLimit() >= 66.0)
 )
 
 nonBeneficialSoraAbilities = GetAbilitiesByCallback(x => x["name"] != "No Experience")
-xachievement(title = "Factory Reset [m]", description = "Defeat the MCP without equipping any beneficial learned abilities on Sora (Proud Mode or higher; Level 44 or below).",
-    points = 10,
+xachievement(title = "Factory Reset", description = "Defeat the MCP without equipping any beneficial learned abilities on Sora (Proud Mode or higher; Level 44 or below).",
+    points = 10, type = "missable",
     trigger = GetCheckpointForRegisteredEvent("MCP", when = level() <= 44 && IsAtLeastOnDifficulty("Proud"))
         && trigger_when(BonusObtained())
         && never(BaseSoraHasAnyGivenAbilityEquipped(nonBeneficialSoraAbilities))
@@ -1160,30 +1164,30 @@ xachievement(title = "Bridged Worlds", description = "Complete Atlantica.", poin
     trigger = WasBitflagSetInGame(atlanticaComplete()) && IsInLocation("WorldMap")
 )
 
-xachievement(title = "I Am Not Roxas!", description = "Defeat Roxas.",
+xachievement(title = "I Am Not Roxas!", description = "Defeat Roxas.", type = "progression",
     points = 10,
     trigger = GetCheckpointForRegisteredEvent("Roxas")
         && trigger_when(BonusObtained())
 )
 
 quickRunAbilities = GetAbilitiesByCallback(x => x["name"] == "Quick Run LV1" || x["name"] == "Quick Run LV2" || x["name"] == "Quick Run LV3" || x["name"] == "Quick Run MAX")
-xachievement(title = "The Way of Sloth [m]", description = "Defeat Roxas without Quick Run equipped (Proud Mode or higher; Level 45 or below).",
-    points = 25,
+xachievement(title = "The Way of Sloth", description = "Defeat Roxas without Quick Run equipped (Proud Mode or higher; Level 45 or below).",
+    points = 25, type = "missable",
     trigger = GetCheckpointForRegisteredEvent("Roxas", when = level() <= 45 && IsAtLeastOnDifficulty("Proud"))
         && trigger_when(BonusObtained())
         && never(BaseSoraHasAnyGivenAbilityEquipped(quickRunAbilities))
 )
 
-xachievement(title = "Field of Honor [m]", description = "Defeat Xigbar without using Limits (Proud Mode or higher; Level 47 or below).",
-    points = 10,
+xachievement(title = "Field of Honor", description = "Defeat Xigbar without using Limits (Proud Mode or higher; Level 47 or below).",
+    points = 10, type = "missable",
     trigger = GetCheckpointForRegisteredEvent("Xigbar", when = level() <= 47 && IsAtLeastOnDifficulty("Proud"))
         && trigger_when(BonusObtained())
         && never(LimitIsBeingUsed())
 )
 
 function gimmick0Remaining() => float(0x01d48fa4)
-xachievement(title = "Distance over Speed [m]", description = "Defeat Luxord with at least 40% of your time remaining (Proud Mode or higher; Level 47 or below).",
-    points = 25,
+xachievement(title = "Distance over Speed", description = "Defeat Luxord with at least 40% of your time remaining (Proud Mode or higher; Level 47 or below).",
+    points = 25, type = "missable",
     trigger = GetCheckpointForRegisteredEvent("Luxord", when = level() <= 47 && IsAtLeastOnDifficulty("Proud"))
         && trigger_when(BonusObtained())
         && never(gimmick0Remaining() < 40.0)
@@ -1191,7 +1195,7 @@ xachievement(title = "Distance over Speed [m]", description = "Defeat Luxord wit
 
 function saixBerserkRemaining() => float(0x01d48fa4)
 function IsUsingPeterPan() => currentSummon() == 4
-xachievement(title = "Lunar Assault [m]", description = "Defeat Saïx without Guard equipped and without summoning Peter Pan (Proud Mode or higher; Level 47 or below).", points = 10,
+xachievement(title = "Lunar Assault", description = "Defeat Saïx without Guard equipped and without summoning Peter Pan (Proud Mode or higher; Level 47 or below).", points = 10, type = "missable",
     trigger = GetCheckpointForRegisteredEvent("Saïx", when = level() <= 47 && IsAtLeastOnDifficulty("Proud"))
         && trigger_when(BonusObtained())
         && never(BaseSoraHasAnyGivenAbilityEquipped(GetAbilitiesByCallback(x => x["name"] == "Guard")))
@@ -1203,8 +1207,8 @@ function displayReactionCommandId() => word(0x01c5ff4e)
 // The reaction command ID doesn't appear in the address we've used up to this point, so we need to infer that if Triangle is pressed when the display appears, they've *probably* used it.
 // todo: consider restricting pause buffering
 function IsProbablyUsingReactionCommandWithId(id) => displayReactionCommandId() == id && TriangleIsBeingPressed()
-xachievement(title = "Superior Reflexes [m]", description = "While Second Chance and Once More are unequipped, win the first fight against Xemnas without using the Clash and Break Through "
-    + "reaction commands (Proud Mode or higher; Level 48 or below).", points = 10,
+xachievement(title = "Superior Reflexes", description = "While Second Chance and Once More are unequipped, win the first fight against Xemnas without using the Clash and Break Through "
+    + "reaction commands (Proud Mode or higher; Level 48 or below).", points = 10, type = "missable",
     trigger = GetCheckpointForRegisteredEvent("Xemnas I", when = level() <= 48 && IsAtLeastOnDifficulty("Proud"))
         && trigger_when(BonusObtained())
         && never(BaseSoraHasAnyGivenAbilityEquipped(GetAbilitiesByCallback(x => x["name"] == "Second Chance" || x["name"] == "Once More")))
@@ -1233,7 +1237,7 @@ function DragonSegmentJustStarted() => Delta(cameraState()) == 1 && cameraState(
 function gliderEnergy() => float(0x01d48fa4)
 function JustUsedMegalaser() => Delta(gliderEnergy()) == 100.0 && gliderEnergy() == 0.0
 dragonXemnasEvent = GetEventByKey("Xemnas Dragon")
-xachievement(title = "With Great Power... [m]", description = "Defeat Xemnas's Dragon Form without using Megalaser (Proud Mode or higher; Level 48 or below).", points = 10,
+xachievement(title = "With Great Power...", description = "Defeat Xemnas's Dragon Form without using Megalaser (Proud Mode or higher; Level 48 or below).", points = 10, type = "missable",
     trigger = once(eventId() == dragonXemnasEvent["eventId"] && level() <= 48 && IsAtLeastOnDifficulty("Proud") && DragonSegmentJustStarted() && IsInLocation(dragonXemnasEvent["locationCode"]))
         && trigger_when(JustWonBattle())
         && never(JustUsedMegalaser())
@@ -1266,8 +1270,8 @@ function HasAccessoriesEquipped()
 }
 function guestHp() => dword(0x01c6c4e8)
 function rikuHpDuringXemnas() => guestHp()
-xachievement(title = "Embrace Nothing [m]", description = "Clear the final boss gauntlet without any armor or accessories equipped on Sora (Proud Mode or higher; Level 48 or below).",
-    points = 10, id = 356922, badge = "402118",
+xachievement(title = "Embrace Nothing", description = "Clear the final boss gauntlet without any armor or accessories equipped on Sora (Proud Mode or higher; Level 48 or below).",
+    points = 10, type = "missable", id = 356922, badge = "402118",
     trigger = GetCheckpointForRegisteredEvent("Final Xemnas", when = level() <= 48 && IsAtLeastOnDifficulty("Proud"))
         && trigger_when(JustWonBattle())
         && never(HasArmorEquipped())
@@ -1277,17 +1281,17 @@ xachievement(title = "Embrace Nothing [m]", description = "Clear the final boss 
 
 function IsFinalEvent() => eventId() == 0x3a || eventId() == 0x3c || eventId() == 0x3d
 function TransitionedToBattleReport() => timerState() == 3 && Delta(timerState()) == 2
-xachievement(title = "Where the Heart Is", description = "Complete the story.", points = 10,
+xachievement(title = "Where the Heart Is", description = "Complete the story.", points = 10, type = "win_condition",
     trigger = IsFinalEvent() && IsInLocation("DarkMargin")
         && TransitionedToBattleReport()
 )
 
-xachievement(title = "Proudheart", description = "Complete the story on Proud Mode or higher.", points = 10,
+xachievement(title = "Proudheart", description = "Complete the story on Proud Mode or higher.", points = 10, type = "missable",
     trigger = IsFinalEvent() && IsInLocation("DarkMargin")
         && TransitionedToBattleReport() && IsAtLeastOnDifficulty("Proud")
 )
 
-xachievement(title = "Grimheart", description = "Complete the story on Critical Mode.", points = 25,
+xachievement(title = "Grimheart", description = "Complete the story on Critical Mode.", points = 25, type = "missable",
     trigger = IsFinalEvent() && IsInLocation("DarkMargin")
         && TransitionedToBattleReport() && IsAtLeastOnDifficulty("Critical")
 )
@@ -1658,9 +1662,16 @@ function UsedNegativeComboCheese(bossHp)
     return repeated(6, never(RevengeJustDecreased()) && BossJustTookDamage(bossHp) && revenge() == Delta(revenge()) + 28.0) && revenge() >= 150.0
 }
 
+// Fatal Crest cheese follows the same concept as Negative Combo cheese, only Horizontal Slash is being used repeatedly while Fatal Crest is equipped.
+// The revenge and repeated() parameters are adjusted to take into account that Horizontal Slash increases revenge by 12 instead of 28.
+function UsedFatalCrestCheese(bossHp)
+{
+    return repeated(13, never(RevengeJustDecreased()) && BossJustTookDamage(bossHp) && revenge() == Delta(revenge()) + 12.0) && revenge() >= 150.0 && HasFatalCrestEquipped()
+}
+
 function UsedCheese(bossHp)
 {
-    return UsedFireCheese(bossHp) || UsedNegativeComboCheese(bossHp)
+    return UsedFireCheese(bossHp) || UsedNegativeComboCheese(bossHp) || UsedFatalCrestCheese(bossHp)
 }
 
 xachievement(title = "The Cloaked Schemer I", description = "Defeat Zexion's Absent Silhouette.", points = 5,
@@ -1668,8 +1679,8 @@ xachievement(title = "The Cloaked Schemer I", description = "Defeat Zexion's Abs
         && trigger_when(BonusObtained())
 )
 
-xachievement(title = "Bookburner [m]", description = "Defeat Zexion's Absent Silhouette without exploiting the game's revenge mechanics (Proud Mode or higher; Level 25 or below).",
-    points = 10,
+xachievement(title = "Bookburner", description = "Defeat Zexion's Absent Silhouette without exploiting the game's revenge mechanics (Proud Mode or higher; Level 25 or below).",
+    points = 10, type = "missable",
     trigger = GetCheckpointForRegisteredEvent("Zexion’s Absent Silhouette", when = level() <= 25 && IsAtLeastOnDifficulty("Proud"))
         && trigger_when(BonusObtained())
         && never(UsedCheese(dword(0x01c6c018)))
@@ -1680,8 +1691,8 @@ xachievement(title = "The Savage Nymph I", description = "Defeat Larxene's Absen
         && trigger_when(BonusObtained())
 )
 
-xachievement(title = "Miragebuster [m]", description = "Defeat Larxene's Absent Silhouette without exploiting the game's revenge mechanics (Proud Mode or higher; Level 32 or below).",
-    points = 10,
+xachievement(title = "Miragebuster", description = "Defeat Larxene's Absent Silhouette without exploiting the game's revenge mechanics (Proud Mode or higher; Level 32 or below).",
+    points = 10, type = "missable",
     trigger = GetCheckpointForRegisteredEvent("Larxene’s Absent Silhouette", when = level() <= 32 && IsAtLeastOnDifficulty("Proud"))
         && trigger_when(BonusObtained())
         && never(UsedCheese(dword(0x01c6c018)))
@@ -1694,9 +1705,9 @@ xachievement(title = "The Silent Hero I", description = "Defeat Lexaeus's Absent
 
 function megaImpactId() => 0x2c4
 function IsUsingMegaImpact() => reactionCommandId() == megaImpactId()
-xachievement(title = "Axebreaker [m]", description = "Finish off Lexaeus's Absent Silhouette with your first use of the Mega Impact reaction command (Proud Mode or higher; Level 40 or below;"
+xachievement(title = "Axebreaker", description = "Finish off Lexaeus's Absent Silhouette with your first use of the Mega Impact reaction command (Proud Mode or higher; Level 40 or below;"
     + " no revenge exploits).",
-    points = 10, id = 356950, badge = "402146",
+    points = 10, type = "missable", id = 356950, badge = "402146",
     trigger = GetCheckpointForRegisteredEvent("Lexaeus’s Absent Silhouette", when = level() <= 40 && IsAtLeastOnDifficulty("Proud"))
         && trigger_when(BonusObtained())
         && trigger_when(IsUsingMegaImpact())
@@ -1710,8 +1721,8 @@ xachievement(title = "The Chilly Academic I", description = "Defeat Vexen's Abse
 )
 
 function vexenDataLevel() => dword(0x01d48efc)
-xachievement(title = "Shieldshatterer [m]", description = "Defeat Vexen's Absent Silhouette before reaching Data Level 2 (Proud Mode or higher; Level 50 or below; no revenge exploits).",
-    points = 10,
+xachievement(title = "Shieldshatterer", description = "Defeat Vexen's Absent Silhouette before reaching Data Level 2 (Proud Mode or higher; Level 50 or below; no revenge exploits).",
+    points = 10, type = "missable",
     trigger = GetCheckpointForRegisteredEvent("Vexen’s Absent Silhouette", when = level() <= 50 && IsAtLeastOnDifficulty("Proud"))
         && trigger_when(BonusObtained())
         && never(vexenDataLevel() >= 2)
@@ -1725,8 +1736,8 @@ xachievement(title = "The Graceful Assassin I", description = "Defeat Marluxia's
 
 function doomCounter() => dword(enemyPointer() + 0x437f4 + 0x1000000)
 function maxDoomCounter() => dword(enemyPointer() + 0x437f0 + 0x1000000)
-xachievement(title = "Doomslayer [m]", description = "Defeat Marluxia's Absent Silhouette without your Doom counter reaching more than 15 below its maximum"
-    + " (Proud Mode or higher; Level 60 or below; no revenge exploits).", points = 10,
+xachievement(title = "Doomslayer", description = "Defeat Marluxia's Absent Silhouette without your Doom counter reaching more than 15 below its maximum"
+    + " (Proud Mode or higher; Level 60 or below; no revenge exploits).", points = 10, type = "missable",
     trigger = GetCheckpointForRegisteredEvent("Marluxia’s Absent Silhouette", when = level() <= 60 && IsAtLeastOnDifficulty("Proud"))
         && trigger_when(BonusObtained())
         && never(UsedCheese(dword(0x01c6c018)))
@@ -1734,14 +1745,14 @@ xachievement(title = "Doomslayer [m]", description = "Defeat Marluxia's Absent S
         && never(doomCounter() < maxDoomCounter() - 15 && Delta(doomCounter()) == doomCounter() + 1)
 )
 
-xachievement(title = "Thousand-Yard Stare [m]", description = "Survive the final enemy wave in the Cavern of Remembrance (Proud Mode or higher; Level 50 or below).",
-    points = 25,
+xachievement(title = "Thousand-Yard Stare", description = "Survive the final enemy wave in the Cavern of Remembrance (Proud Mode or higher; Level 50 or below).",
+    points = 25, type = "missable",
     trigger = IsInLocation("CavernTransport") && IsAtLeastOnDifficulty("Proud") && level() <= 50
         && trigger_when(BonusObtained())
 )
 
-xachievement(title = "Vanilla-Flavored Suffering [m]", description = "Defeat Sephiroth without activating Limit Form or having Dodge Roll equipped (Proud Mode or higher; Level 70 or below).",
-    points = 50, id = 356925, badge = "402121",
+xachievement(title = "Vanilla-Flavored Suffering", description = "Defeat Sephiroth without activating Limit Form or having Dodge Roll equipped (Proud Mode or higher; Level 70 or below).",
+    points = 50, type = "missable", id = 356925, badge = "402121",
     trigger = GetCheckpointForRegisteredEvent("Sephiroth", when = level() <= 70 && IsAtLeastOnDifficulty("Proud"))
         && trigger_when(BonusObtained())
         && never(JustEnteredLimitForm())
@@ -1749,13 +1760,13 @@ xachievement(title = "Vanilla-Flavored Suffering [m]", description = "Defeat Sep
             || x["name"] == "Dodge Roll MAX")))
 )
 
-xachievement(title = "The Superior I", description = "Defeat Data Xemnas's first phase on Proud Mode or higher without exploiting revenge mechanics.", points = 25,
+xachievement(title = "The Superior I", description = "Defeat Data Xemnas's first phase on Proud Mode or higher without exploiting revenge mechanics.", points = 25, type = "missable",
     trigger = GetCheckpointForRegisteredEvent("Data Xemnas I", when = IsAtLeastOnDifficulty("Proud"))
         && trigger_when(JustWonBattle())
         && never(UsedCheese(dword(0x01c6c4e8)))
 )
 
-xachievement(title = "The Superior II", description = "Defeat Data Xemnas's second phase on Proud Mode or higher without exploiting revenge mechanics.", points = 50,
+xachievement(title = "The Superior II", description = "Defeat Data Xemnas's second phase on Proud Mode or higher without exploiting revenge mechanics.", points = 50, type = "missable",
     id = 357116, badge = "402316",
     trigger = GetCheckpointForRegisteredEvent("Data Xemnas II", when = IsAtLeastOnDifficulty("Proud"))
         && trigger_when(JustWonBattle())
@@ -1763,56 +1774,56 @@ xachievement(title = "The Superior II", description = "Defeat Data Xemnas's seco
         && never(rikuHpDuringXemnas() <= 0)
 )
 
-xachievement(title = "The Freeshooter", description = "Defeat Data Xigbar on Proud Mode or higher without exploiting revenge mechanics.", points = 50,
+xachievement(title = "The Freeshooter", description = "Defeat Data Xigbar on Proud Mode or higher without exploiting revenge mechanics.", points = 50, type = "missable",
     trigger = GetCheckpointForRegisteredEvent("Data Xigbar", when = IsAtLeastOnDifficulty("Proud"))
         && trigger_when(JustWonBattle())
         && never(UsedCheese(dword(0x01c6c018)))
 )
 
-xachievement(title = "The Whirlwind Lancer", description = "Defeat Data Xaldin on Proud Mode or higher without exploiting revenge mechanics.", points = 50,
+xachievement(title = "The Whirlwind Lancer", description = "Defeat Data Xaldin on Proud Mode or higher without exploiting revenge mechanics.", points = 50, type = "missable",
     trigger = GetCheckpointForRegisteredEvent("Data Xaldin", when = IsAtLeastOnDifficulty("Proud"))
         && trigger_when(JustWonBattle())
         && never(UsedCheese(dword(0x01c6c018)))
 )
 
-xachievement(title = "The Chilly Academic II", description = "Defeat Data Vexen on Proud Mode or higher without exploiting revenge mechanics.", points = 25,
+xachievement(title = "The Chilly Academic II", description = "Defeat Data Vexen on Proud Mode or higher without exploiting revenge mechanics.", points = 25, type = "missable",
     trigger = GetCheckpointForRegisteredEvent("Data Vexen", when = IsAtLeastOnDifficulty("Proud"))
         && trigger_when(JustWonBattle())
         && never(UsedCheese(dword(0x01c6c018)))
 )
 
-xachievement(title = "The Silent Hero II", description = "Defeat Data Lexaeus on Proud Mode or higher without exploiting revenge mechanics.", points = 25,
+xachievement(title = "The Silent Hero II", description = "Defeat Data Lexaeus on Proud Mode or higher without exploiting revenge mechanics.", points = 25, type = "missable",
     trigger = GetCheckpointForRegisteredEvent("Data Lexaeus", when = IsAtLeastOnDifficulty("Proud"))
         && trigger_when(JustWonBattle())
         && never(UsedCheese(dword(0x01c6c018)))
 )
 
-xachievement(title = "The Cloaked Schemer II", description = "Defeat Data Zexion on Proud Mode or higher without exploiting revenge mechanics.", points = 25,
+xachievement(title = "The Cloaked Schemer II", description = "Defeat Data Zexion on Proud Mode or higher without exploiting revenge mechanics.", points = 25, type = "missable",
     trigger = GetCheckpointForRegisteredEvent("Data Zexion", when = IsAtLeastOnDifficulty("Proud"))
         && trigger_when(JustWonBattle())
         && never(UsedCheese(dword(0x01c6c018)))
 )
 
-xachievement(title = "The Lunar Diviner", description = "Defeat Data Saïx on Proud Mode or higher without summoning Peter Pan and exploiting revenge mechanics.", points = 25,
+xachievement(title = "The Lunar Diviner", description = "Defeat Data Saïx on Proud Mode or higher without summoning Peter Pan and exploiting revenge mechanics.", points = 25, type = "missable",
     trigger = GetCheckpointForRegisteredEvent("Data Saïx", when = IsAtLeastOnDifficulty("Proud"))
         && trigger_when(JustWonBattle())
         && never(UsedCheese(dword(0x01c6c018)))
         && never(IsUsingPeterPan())
 )
 
-xachievement(title = "The Flurry of Dancing Flames", description = "Defeat Data Axel on Proud Mode or higher without exploiting revenge mechanics.", points = 25,
+xachievement(title = "The Flurry of Dancing Flames", description = "Defeat Data Axel on Proud Mode or higher without exploiting revenge mechanics.", points = 25, type = "missable",
     trigger = GetCheckpointForRegisteredEvent("Data Axel", when = IsAtLeastOnDifficulty("Proud"))
         && trigger_when(JustWonBattle())
         && never(UsedCheese(dword(0x01c6c4e8)))
 )
 
-xachievement(title = "The Melodious Nocturne", description = "Defeat Data Demyx on Proud Mode or higher without exploiting revenge mechanics.", points = 50,
+xachievement(title = "The Melodious Nocturne", description = "Defeat Data Demyx on Proud Mode or higher without exploiting revenge mechanics.", points = 50, type = "missable",
     trigger = GetCheckpointForRegisteredEvent("Data Demyx", when = IsAtLeastOnDifficulty("Proud"))
         && trigger_when(JustWonBattle())
         && never(UsedCheese(dword(0x01c6c018)))
 )
 
-xachievement(title = "The Gambler of Fate", description = "Defeat Data Luxord on Proud Mode or higher without exploiting revenge mechanics.", points = 10,
+xachievement(title = "The Gambler of Fate", description = "Defeat Data Luxord on Proud Mode or higher without exploiting revenge mechanics.", points = 10, type = "missable",
     id = 357114, badge = "402314",
     trigger = GetCheckpointForRegisteredEvent("Data Luxord", when = IsAtLeastOnDifficulty("Proud"))
         && trigger_when(JustWonBattle())
@@ -1821,19 +1832,19 @@ xachievement(title = "The Gambler of Fate", description = "Defeat Data Luxord on
         && never(gimmick0Remaining() <= 0.0)
 )
 
-xachievement(title = "The Graceful Assassin II", description = "Defeat Data Marluxia on Proud Mode or higher without exploiting revenge mechanics.", points = 25,
+xachievement(title = "The Graceful Assassin II", description = "Defeat Data Marluxia on Proud Mode or higher without exploiting revenge mechanics.", points = 25, type = "missable",
     trigger = GetCheckpointForRegisteredEvent("Data Marluxia", when = IsAtLeastOnDifficulty("Proud"))
         && trigger_when(JustWonBattle())
         && never(UsedCheese(dword(0x01c6c018)))
 )
 
-xachievement(title = "The Savage Nymph II", description = "Defeat Data Larxene on Proud Mode or higher without exploiting revenge mechanics.", points = 50,
+xachievement(title = "The Savage Nymph II", description = "Defeat Data Larxene on Proud Mode or higher without exploiting revenge mechanics.", points = 50, type = "missable",
     trigger = GetCheckpointForRegisteredEvent("Data Larxene", when = IsAtLeastOnDifficulty("Proud"))
         && trigger_when(JustWonBattle())
         && never(UsedCheese(dword(0x01c6c018)))
 )
 
-xachievement(title = "The Key of Destiny", description = "Defeat Data Roxas without Quick Run equipped (Proud Mode or higher; no revenge exploits).", points = 50,
+xachievement(title = "The Key of Destiny", description = "Defeat Data Roxas without Quick Run equipped (Proud Mode or higher; no revenge exploits).", points = 50, type = "missable",
     trigger = GetCheckpointForRegisteredEvent("Data Roxas", when = IsAtLeastOnDifficulty("Proud"))
         && trigger_when(JustWonBattle())
         && never(UsedCheese(dword(0x01c6c4ec)))
@@ -1866,7 +1877,7 @@ xachievement(title = "But a Shell", description = "Defeat the Lingering Will.", 
         && trigger_when(JustWonBattle())
 )
 
-xachievement(title = "Witness of Mastery", description = "Defeat the Lingering Will without using summons (Proud Mode or higher; no revenge exploits).", points = 100,
+xachievement(title = "Witness of Mastery", description = "Defeat the Lingering Will without using summons (Proud Mode or higher; no revenge exploits).", points = 100, type = "missable",
     trigger = (GetCheckpointForRegisteredEvent("Lingering Will", when = IsAtLeastOnDifficulty("Proud"))
             || GetCheckpointForRegisteredEvent("Lingering Will 2", when = IsAtLeastOnDifficulty("Proud")))
         && trigger_when(JustWonBattle())
@@ -2059,9 +2070,17 @@ xachievement(title = "Titan Paradox Title Defender", description = "Win the Tita
         && never(ViolatedTitanParadoxCupRules())
 )
 
-function HadesParadoxCupCheckpointReached(when = always_true())
-    => once(eventId() == 0xc4 && IsActiveInTheField() && IsInLocation("ColiseumTourney1") && JustBecameActiveInTheField() && currentRound() == 1 && when)
+function HadesParadoxCupCheckpointReached(when = always_true(), startFromRoundOne = true)
+{
+    roundCondition = always_true()
+    
+    if (startFromRoundOne)
+    {
+        roundCondition = currentRound() == 1
+    }
+    return once(eventId() == 0xc4 && IsActiveInTheField() && IsInLocation("ColiseumTourney1") && JustBecameActiveInTheField() && roundCondition && when)
     && never(IsDead()) && never(IsInLocation("UnderworldEntrance")) && never(IsTransitioningToOrFromBattle())
+}
 function WonTheHadesParadoxCup() => eventId() == 0xb8 && IsInLocation("ColiseumVictory") || ClearAnimationStarted()
 xachievement(title = "Hades Paradox Champion", description = "Win the Hades Paradox Cup starting from Round 1.", points = 5,
     id = 356971, badge = "402168",
@@ -2506,7 +2525,7 @@ if (generateBonusAchievements())
     )
     
     achievement(title = "Lingering Will", description = "Defeat the Lingering Will at Level 1 on Critical Mode.", type = "missable",
-        points = 10, id = 375989, badge = "422554",
+        points = 100, id = 375989, badge = "422554",
         trigger = (GetCheckpointForRegisteredEvent("Lingering Will", when = IsSatisfyingLevel1CriticalModeConditions())
                 || GetCheckpointForRegisteredEvent("Lingering Will 2", when = IsSatisfyingLevel1CriticalModeConditions()))
             && trigger_when(JustWonBattle())
@@ -2564,7 +2583,7 @@ if (generateBonusAchievements())
     
     achievement(title = "Hades Paradox Cup", description = "Win the Hades Paradox Cup at Level 1 on Critical Mode.", type = "missable",
         points = 100, id = 375997, badge = "422561",
-        trigger = HadesParadoxCupCheckpointReached(when = IsSatisfyingLevel1CriticalModeConditions())
+        trigger = HadesParadoxCupCheckpointReached(when = IsSatisfyingLevel1CriticalModeConditions(), startFromRoundOne = false)
             && trigger_when(WonTheHadesParadoxCup())
             && never(level() > 1)
     )
