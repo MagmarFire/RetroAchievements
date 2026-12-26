@@ -251,20 +251,33 @@ function JustSwungSword()
     return trigger || JustUsedSpinAttack()
 }
 
+
+function CreateChain(permutation, predicate = a => a)
+{
+    trigger = always_true()
+    
+    for condition in permutation
+    {
+        trigger = predicate(trigger && condition)
+    }
+    
+    return trigger
+}
+
 function beetleChestAppeared() => bit6(0x00956f78)
 function beetle() => bit5(0x00955e4a)
+function stalfosSwitch() => bit1(0x00956f78)
 function xCoordinate() => float_be(0x005a28b8)
 function yCoordinate() => float_be(0x005a28bc)
 function zCoordinate() => float_be(0x005a28c0)
 function BattleCheckpointStarted(when, neverWhen = always_false()) => once(when) && never(hp() <= 0) && never(neverWhen)
 achievement(title = "Deft Strikes", type = "missable", points = 5,
     description = "Defeat the Stalfos in the Skyview Temple without clashing more than three times and without using Spin Attacks (no revives).",
-    trigger = BattleCheckpointStarted(xCoordinate() == 0.0 && yCoordinate() == -60.0 && zCoordinate() == -7765.0 && Delta(animationId()) == 0x12d && animationId() == 0x12,
+    trigger = BattleCheckpointStarted(CreateChain([ Delta(stalfosSwitch()) == 1 && stalfosSwitch() == 0, animationId() == 0x105 ], x => once(x)),
         neverWhen = !IsInAreaByInternalName("SkyviewTemple"))
         && trigger_when(beetleChestAppeared() == 1)
         && never(beetle() == 1)
         && never(JustClankedGivenNumberOfTimes(4))
-        && never(lightingState() != 6)
         && never(JustUsedSpinAttack())
 )
 
@@ -557,18 +570,6 @@ achievement(title = "Respect for the Undead", type = "missable", points = 5,
         && never(bombsInBombBag() < Delta(bombsInBombBag()))
 )
 
-function CreateChain(permutation, predicate = a => a)
-{
-    trigger = always_true()
-    
-    for condition in permutation
-    {
-        trigger = predicate(trigger && condition)
-    }
-    
-    return trigger
-}
-
 function guardState() => byte(0x00b7689b)
 function ShieldHitboxWasJustActive() => Delta(guardState()) == 0x49
 function JustSuccessfullyParried() => ShieldHitboxWasJustActive() && guardState() != Delta(guardState()) && animationId() == 0xe1
@@ -634,7 +635,7 @@ function JustUsedTheWhip()
 }
 
 achievement(title = "Getting Right to the Stabbing", type = "missable", description = "Defeat Koloktos without whipping more than eight times (no revives).", points = 5,
-    trigger = BattleCheckpointStarted(once(DialogueIdChangedTo("BOSS_04_caption")) && koloktosVictory() == 0,
+    trigger = BattleCheckpointStarted(IsInAreaByInternalName("ACBossRoom") && Delta(bossPointer()) == 0 && bossPointer() != 0 && koloktosVictory() == 0,
             neverWhen = !IsInAreaByInternalName("ACBossRoom"))
         && trigger_when(koloktosVictory() == 1)
         && never(repeated(9, JustUsedTheWhip()))
@@ -1377,15 +1378,17 @@ function numberOfBossRushBattlesRemaining() => byte(0x0097ce4f)
 function BossRushStarted() => once(DialogueIdIs("BATTLE_08", false) && !DialogueIdIs("BATTLE_08", false, x => Delta(x)))
 function BossRushCanceled() => DialogueIdIs("BATTLE_21", false)
 function WonBossRush() => IsInAreaByName("Lanayru Gorge") && currentRoundInBossRush() == 13 && numberOfBossRushBattlesRemaining() == 0
-achievement(title = "The One They Fear", description = "Defeat all 12 bosses in the Thunder Dragon's Lightning Round.", points = 50,
+achievement(title = "The One They Fear", description = "Complete all 12 battle events in the Thunder Dragon's Lightning Round.", points = 50, type = "missable",
     trigger = once(BossRushStarted()) && trigger_when(WonBossRush()) && never(hp() <= 0) && never(BossRushCanceled())
+        && never(DialogueIdIs("CF_47")) // Cover the non-standard game over from letting the Imprisoned reach the temple
 )
 
-achievement(title = "Scars of War", description = "Complete all 12 battle events in the Thunder Dragon's Lightning Round without potion effects ever being active at any point.", points = 100,
+achievement(title = "Scars of War", description = "Complete all 12 battle events in the Thunder Dragon's Lightning Round without potion effects ever being active at any point.", points = 100, type = "missable",
     trigger = once(BossRushStarted()) && trigger_when(WonBossRush()) && never(hp() <= 0) && never(BossRushCanceled())
         && never(AnyGuardianPotionEffectIsActive())
         && never(word_be(0x0095a75c) > 0) && never(word_be(0x0095a75e) > 0) // Stamina Potion variants
         && never(word_be(0x0095a758) > 0) && never(word_be(0x0095a75a) > 0) // Air Potion variants
+        && never(DialogueIdIs("CF_47")) // Cover the non-standard game over from letting the Imprisoned reach the temple
 )
 
 function isDoingBossTimeTrial() => bit7(0x955D84)
@@ -1398,16 +1401,16 @@ function WonBossTimeTrialWithinTimeInSeconds(areaInternalName, timeLimit, prereq
         && IsInAreaByInternalName(areaInternalName) && never(hp() <= 0)
         && never(WasJustInAreaByInternalName(areaInternalName) && IsInAreaByName("Lanayru Gorge"))
 
-function CreateBossRushTimeTrialAchievementAndLeaderboard(title, points, areaInternalName, timeLimit, bossDisplayName, prereq = always_true(), alsoOnce = always_true(), type = "")
+function CreateBossRushTimeTrialAchievementAndLeaderboard(title, points, areaInternalName, timeLimit, bossDisplayName, prereq = always_true(), alsoOnce = always_true(), type = "", neverWhen = always_false())
 {   
     achievement(title = title, description = format("Defeat {0} within {1} in the Thunder Dragon's Lightning Round.", bossDisplayName, SecondsToFormat(timeLimit)), points = points,
         type = type,
-        trigger = WonBossTimeTrialWithinTimeInSeconds(areaInternalName, timeLimit, prereq) && once(alsoOnce) && never(isDoingBossTimeTrial() == 0) && never(hp() <= 0)
+        trigger = WonBossTimeTrialWithinTimeInSeconds(areaInternalName, timeLimit, prereq) && once(alsoOnce) && never(isDoingBossTimeTrial() == 0) && never(hp() <= 0) && never(neverWhen)
     )
     
     leaderboard(title = title, description = format("Defeat {0} in the Thunder Dragon's Lightning Round as quickly as you can.", bossDisplayName),
-        start = BossTimeTrialStarted(prereq) && never(BossJustDefeatedInBossRush()) && once(alsoOnce) && never(hp() <= 0) && IsInAreaByInternalName(areaInternalName),
-        cancel = hp() <= 0,
+        start = BossTimeTrialStarted(prereq) && never(BossJustDefeatedInBossRush()) && once(alsoOnce) && never(hp() <= 0) && IsInAreaByInternalName(areaInternalName) && never(neverWhen),
+        cancel = hp() <= 0 || neverWhen,
         submit = BossTimeTrialCompleted(prereq),
         value = TimeElapsedInMinigame() / 10,
         format = "MILLISECS",
@@ -1426,24 +1429,24 @@ CreateBossRushTimeTrialAchievementAndLeaderboard(title = "Evil's Bane - Moldarac
 
 // My record: 1:30.89
 CreateBossRushTimeTrialAchievementAndLeaderboard(title = "Evil's Bane - Imprisoned I", points = 10, areaInternalName = "SealedGroundsCutscene", timeLimit = 120, bossDisplayName = "the Imprisoned I",
-    prereq = imprisonedIDefeated() == 0 && Delta(imprisonedIDefeated()) == 1)
+    prereq = imprisonedIDefeated() == 0 && Delta(imprisonedIDefeated()) == 1, neverWhen = DialogueIdIs("CF_47"))
 
 // My record: 2:28.59
-CreateBossRushTimeTrialAchievementAndLeaderboard(title = "Evil's Bane - Koloktos", points = 10, areaInternalName = "ACBossRoom", timeLimit = 60, bossDisplayName = "Koloktos")
+CreateBossRushTimeTrialAchievementAndLeaderboard(title = "Evil's Bane - Koloktos", points = 10, areaInternalName = "ACBossRoom", timeLimit = 165, bossDisplayName = "Koloktos")
 
 // My record: 2:58.36
 CreateBossRushTimeTrialAchievementAndLeaderboard(title = "Evil's Bane - Tentalus", points = 10, areaInternalName = "SBossRoom", timeLimit = 210, bossDisplayName = "Tentalus")
 
 // My record: 2:02.06
 CreateBossRushTimeTrialAchievementAndLeaderboard(title = "Evil's Bane - Imprisoned II", points = 25, areaInternalName = "SealedGroundsCutscene", timeLimit = 150,
-    bossDisplayName = "the Imprisoned II", prereq = imprisonedIIDefeated() == 0 && Delta(imprisonedIIDefeated()) == 1)
+    bossDisplayName = "the Imprisoned II", prereq = imprisonedIIDefeated() == 0 && Delta(imprisonedIIDefeated()) == 1, neverWhen = DialogueIdIs("CF_47"))
     
 // My record: 0:33.49
 CreateBossRushTimeTrialAchievementAndLeaderboard(title = "Evil's Bane - Ghirahim II", points = 10, areaInternalName = "FSBossRoom", timeLimit = 55, bossDisplayName = "Ghirahim II")
 
 // My record: 1:26.43
 CreateBossRushTimeTrialAchievementAndLeaderboard(title = "Evil's Bane - Imprisoned III", points = 25, areaInternalName = "SealedGroundsCutscene", timeLimit = 130,
-    bossDisplayName = "the Imprisoned III", prereq = imprisonedIIIDefeated() == 0 && Delta(imprisonedIIIDefeated()) == 1)
+    bossDisplayName = "the Imprisoned III", prereq = imprisonedIIIDefeated() == 0 && Delta(imprisonedIIIDefeated()) == 1, neverWhen = DialogueIdIs("CF_47"))
 
 // My record: 2:41.09
 CreateBossRushTimeTrialAchievementAndLeaderboard(title = "Evil's Bane - Horde", points = 10, areaInternalName = "SealedGroundsPast", timeLimit = 180, bossDisplayName = "the horde",
