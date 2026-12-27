@@ -62,12 +62,16 @@ function SecondsToFormat(value)
     return value / 60 + ":" + leadingZero + value % 60
 }
 
-function IsLoadingSaveFile() => Delta(globalPointer()) == 0 || Delta(maxHp()) <= 0
+function IsLoadingSaveFile() => Delta(globalPointer()) == 0 || Delta(maxHp()) <= 0 || IsInBattleMode() || IsInWFCMenu()
+function actorPointer() => tbyte(0x00EE3EC)
 
-function IsInGame() => globalPointer() > 0 && !IsInLocation("File")
+function IsInGameBase() => globalPointer() > 0 && !IsInLocation("File")
     && !IsInLocation("WFC") && !IsInLocation("Title")
     && !IsInLocation("Battle") && !IsInLocation("Download")
-    && maxHp() > 0
+    && maxHp() > 0 && !IsInBattleMode()
+
+function IsInGame() => IsInGameBase() && actorPointer() != 0
+function IsInGameForCollections() => IsInGameBase()
 
 // $1b7f9c: File selection menu (16-bit)
 //          0x1 = File selection
@@ -123,7 +127,7 @@ function GenerateSaveProtectedAchievementFromConditions(cheevo, conditions)
         trigger = never(MayHaveBeenInBootState()) // Prevent save protection from failing in the event of a manual game reset.
             && measured(tally(cheevo["threshold"], totalCounts)) && unless(tally(cheevo["threshold"], loadedCounts))
             && never(resetAlt)
-            && (always_false() || never(!IsInGame()))
+            && (always_false() || never(!IsInGameForCollections()))
     )
 }
 
@@ -167,6 +171,9 @@ function maxHp() => obyte(0x1BA348)
 // $1BA34A: HP (US)
 function hp() => obyte(0x1BA34A)
 
+function IsInBattleMode() => ascii_string_equals(0x001360fc, "battleStageselec", transform = x => Delta(x))
+function IsInWFCMenu() => actorPointer() == 0 && !IsInGame()
+
 // $1BA388: Max Health
 // $1BA38A: Health (Static)
 // $1BA4FE: Rupees (US)
@@ -179,8 +186,6 @@ function powerGems() => obyte(0x1BA501)
 
 // $1BA502: Wisdom Gem count
 function wisdomGems() => obyte(0x1BA502)
-
-// $1BA53E: Rupees
 
 // $1BA53E: Rupees
 function rupees() => oword(0x1BA53E)
